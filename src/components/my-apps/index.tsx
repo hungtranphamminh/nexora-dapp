@@ -2,19 +2,19 @@ import myAppsIcon from "@/images/my-apps/my-apps.svg";
 import noAppImage from "@/images/my-apps/no-app.png";
 import plusIcon from "@/images/my-apps/plus.svg";
 import { deleteDappById, getMyDapps } from "@/services/dapp";
+import { usePublishStore } from "@/store/use-publish-app-store";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useAccount } from "wagmi";
 import UserCredits from "../user-credits";
 import DAppCard from "./app-cards";
-import { useAccount } from "wagmi";
-import { useRouter } from "next/navigation";
-import { usePublishStore } from "@/store/use-publish-app-store";
-import { useEffect } from "react";
 
-import { useDeleteStore } from "@/store/use-delete-store";
-import { triggerToast } from "@/utils/trigger-toast";
 import { extractAppInfo } from "@/lib/utils";
+import { useDeleteStore } from "@/store/use-delete-store";
 import { useUpdateStore } from "@/store/use-update-dapp";
+import { triggerToast } from "@/utils/trigger-toast";
 
 export interface AppInfo {
   id: number;
@@ -97,12 +97,12 @@ export default function MyDApps() {
       <div className="md:flex justify-between md:px-10 px-4">
         {/* header */}
         <h1
-          className="flex items-center justify-start gap-4 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
+          className="flex items-center justify-start gap-2 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
          h-16
       "
         >
-          <Image src={myAppsIcon} alt="Explore" width={32} height={32} />
-          <span>My AI DApp</span>
+          <Image src={myAppsIcon} alt="Explore" width={60} height={60} />
+          <span className="pb-2">My AI DApp</span>
         </h1>
 
         {/* user credits */}

@@ -1,18 +1,17 @@
-import authorProfileImage from "@/images/app-store/author.png";
 import loadIcon from "@/images/my-apps/Loading.svg";
+import ai from "@/images/my-apps/ai.png";
 import checkIcon from "@/images/my-apps/check.svg";
-import globalIcon from "@/images/my-apps/global.svg";
+import deleteIcon from "@/images/my-apps/delete.svg";
+import editIcon from "@/images/my-apps/edit.svg";
+import moreIcon from "@/images/my-apps/more.svg";
+import { useDeleteStore } from "@/store/use-delete-store";
 import { PopupType, usePopupStore } from "@/store/use-popup-store";
 import { usePublishStore } from "@/store/use-publish-app-store";
+import { useUpdateStore } from "@/store/use-update-dapp";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AppInfo } from ".";
-import moreIcon from "@/images/my-apps/more.svg";
 import { useState } from "react";
-import editIcon from "@/images/my-apps/edit.svg";
-import deleteIcon from "@/images/my-apps/delete.svg";
-import { useDeleteStore } from "@/store/use-delete-store";
-import { useUpdateStore } from "@/store/use-update-dapp";
+import { AppInfo } from ".";
 
 interface DAppsCardProps {
   app: AppInfo;
@@ -55,7 +54,7 @@ export default function DAppCard({ app, owner }: DAppsCardProps) {
   };
 
   return (
-    <div className="px-4 py-6 rounded-2xl bg-[#FFF] md:max-w-[260px] w-full relative">
+    <div className="px-4 py-6 rounded-3xl bg-[#FFF] md:max-w-[352px] w-full relative">
       {/* more actions */}
       <div className="absolute top-4 right-4">
         <div className="relative">
@@ -89,7 +88,7 @@ export default function DAppCard({ app, owner }: DAppsCardProps) {
         </div>
       </div>
 
-      <Image
+      {/* <Image
         src={
           app.logo
             ? `https://love-ai-be-production.up.railway.app/api/file-upload/${app.logo}`
@@ -99,52 +98,68 @@ export default function DAppCard({ app, owner }: DAppsCardProps) {
         width={40}
         height={40}
         className="rounded-full"
-      />
+      /> */}
       {/* app title */}
-      <div className="mt-4 text-[16px] h-[48px] leading-6 font-semibold tracking-[-0.16px] text-primary-black line-clamp-2">
-        {app.title ?? "No title"}
-      </div>
-      {/* app description */}
-      <div
-        className="md:w-[228px] md:h-[48px]
-        line-clamp-3
-      mt-1.5 text-[#666] text-[12px] leading-[16px] tracking-[-0.2px]"
-      >
-        {app.description ?? "No description"}
-      </div>
-      {/* button */}
-      <div className="mt-10 w-full text-[14px] leading-5 font-semibold tracking-[-0.14px]">
-        <button
-          onClick={() => router.push(`?type=app&appId=${app.id}`)}
-          className="border mb-4 border-[rgba(255,48,110,0.50)] rounded-full w-full py-[6px] flex items-center justify-center gap-2  hover:scale-105 transition-all duration-300 ease-in-out"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="17"
-            height="16"
-            viewBox="0 0 17 16"
-            fill="none"
-          >
-            <path
-              d="M6.5 10L10.5 6M10.5 6H7.5M10.5 6V9"
-              stroke="#FF306E"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M1.83301 8.00001C1.83301 4.85731 1.83301 3.28597 2.80932 2.30965C3.78563 1.33334 5.35698 1.33334 8.49967 1.33334C11.6424 1.33334 13.2137 1.33334 14.19 2.30965C15.1663 3.28597 15.1663 4.85731 15.1663 8.00001C15.1663 11.1427 15.1663 12.7141 14.19 13.6904C13.2137 14.6667 11.6424 14.6667 8.49967 14.6667C5.35698 14.6667 3.78563 14.6667 2.80932 13.6904C1.83301 12.7141 1.83301 11.1427 1.83301 8.00001Z"
-              stroke="#FF306E"
-            />
-          </svg>
-          <span className="text-sm font-semibold text-[#FF306E]">
-            View dApp
-          </span>
-        </button>
-        {app.status === "draft" && <PublishButton open={open} appInfo={app} />}
+      <div className="space-y-4">
         {app.status === "review" && <ReviewButton open={open} />}
         {app.status === "published" && <PublishedButton open={open} />}
+        {app.status === "draft" && <DraftButton open={open} />}
+        <div className="mt-4 text-2xl leading-6 font-semibold tracking-[-0.16px] text-[#1B1B1B] line-clamp-2">
+          {app.title ?? "No title"}
+        </div>
+        <div className="flex items-center gap-2 overflow-auto">
+          {app.categories.slice(0, 3)?.map((category, index) => (
+            <span className="py-1 px-2 bg-[rgba(6,132,249,0.16)] rounded text-xs text-[#0684F9] truncate" key={index}>
+              {category}
+            </span>
+          ))}
+        </div>
+        <div className="h-[180px] rounded-3xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] relative overflow-hidden">
+          <Image src={ai} alt="AI" layout="fill" objectFit="cover" />
+        </div>
+
+        <div
+          className="md:w-[228px]
+        line-clamp-3
+      mt-1.5 text-[#666666] text-xs tracking-[-0.2px]"
+        >
+          {app.description ?? "No description"}
+        </div>
+      </div>
+      {/* app description */}
+      {/* button */}
+      <div className="flex items-center justify-between mt-4 gap-2">
+        <button
+          onClick={() => router.push(`?type=app&appId=${app.id}`)}
+          className="rounded-xl bg-[#F5F5F7] w-full py-[12px] flex items-center justify-center gap-2  hover:scale-105 transition-all duration-300 ease-in-out"
+        >
+          <span className="text-sm font-semibold text-[#1B1B1B]">
+            View
+          </span>
+        </button>
+        {/* {app.status === "review" && <ReviewButton open={open} />}
+          {app.status === "published" && <PublishedButton open={open} />} */}
+        {app.status === "draft" && <PublishButton open={open} appInfo={app} />}
       </div>
     </div>
+  );
+}
+
+const DraftButton = ({ open, appInfo }: ButtonProps) => {
+  return (
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+      }}
+      className={`
+         hover:scale-105 transition-all duration-300 ease-in-out
+        shadow-[0px_6px_11.4px_0px_rgba(16,24,40,0.18)]
+    bg-[linear-gradient(180deg,#0684F9_-7.89%,#FFF_109.21%)] border border-white w-full rounded-full max-w-[120px]  py-2 px-4`}
+    >
+      <div className="flex items-center justify-center rounded-full text-sm text-white gap-2">
+        <span>Draft</span>
+      </div>
+    </button>
   );
 }
 
@@ -166,10 +181,9 @@ const PublishButton = ({ open, appInfo }: ButtonProps) => {
       }}
       className={`
         hover:scale-105 transition-all duration-300 ease-in-out
-        bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)] p-[2px] w-full rounded-full `}
+        bg-[#1B1B1B] w-full rounded-xl py-3`}
     >
-      <div className="flex items-center justify-center rounded-full px-8 py-1.5 bg-[#1B1B1B] text-white gap-2">
-        <Image src={globalIcon} alt="Publish" width={16} height={16} />
+      <div className="flex items-center justify-center rounded-full text-sm text-white gap-2">
         <span>Publish</span>
       </div>
     </button>
@@ -184,9 +198,10 @@ const ReviewButton = ({ open }: ButtonProps) => {
       }}
       className={`
         hover:scale-105 transition-all duration-300 ease-in-out
-    bg-[#F6B51E] p-[2px] w-full rounded-full `}
+        shadow-[0px_6px_11.4px_0px_rgba(206,154,42,0.20)]
+    bg-[linear-gradient(180deg,#FEFFFA_-7.89%,#FFF2D3_109.21%)] border border-white w-full rounded-full max-w-[120px]  py-2 px-4`}
     >
-      <div className="flex items-center justify-center rounded-full px-8 py-1.5 bg-[#FFFAEB] text-[#F6B51E] gap-2">
+      <div className="flex items-center justify-center rounded-full text-[#F6B51E] gap-2">
         <Image
           src={loadIcon}
           alt="Publish"
@@ -194,7 +209,7 @@ const ReviewButton = ({ open }: ButtonProps) => {
           height={16}
           className="animate-spin "
         />
-        <span>In review</span>
+        <span className="text-sm font-semibold">In review</span>
       </div>
     </button>
   );
@@ -205,11 +220,12 @@ const PublishedButton = ({ open }: ButtonProps) => {
     <button
       className={`
         hover:scale-105 transition-all duration-300 ease-in-out
-    bg-[#1FC16B] p-[2px] w-full rounded-full `}
+        shadow-[0px_6px_11.4px_0px_rgba(84,210,134,0.29)]
+    bg-[linear-gradient(180deg,#FAFEFF_-7.89%,#CEFFE5_109.21%)] border border-white w-full rounded-full max-w-[120px]  py-2 px-4`}
     >
-      <div className="flex items-center justify-center rounded-full px-8 py-1.5 bg-[#E6F7F0] text-[#1FC16B] gap-2">
+      <div className="flex items-center justify-center rounded-full text-[#00E26A] gap-2">
         <Image src={checkIcon} alt="Publish" width={16} height={16} />
-        <span>Published</span>
+        <span className="text-sm font-semibold">Published</span>
       </div>
     </button>
   );

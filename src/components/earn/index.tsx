@@ -35,7 +35,7 @@ const Earn = () => {
   const [active, setActive] = useState(cards[0]);
 
   return (
-    <main className="py-6 md:px-10 px-4 flex flex-col items-center gap-8 animate-slide-in-right">
+    <main className="py-0 md:px-10 px-4 flex flex-col items-center gap-8 animate-slide-in-right">
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center md:gap-2 gap-2">
           <Image src={earn} alt="earn" width={60} height={60} />
