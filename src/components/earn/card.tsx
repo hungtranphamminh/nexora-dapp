@@ -1,4 +1,3 @@
-import layer from "@/images/earn/layer.png";
 import { cn } from "@/lib/utils";
 import { buyPlan } from "@/services/plan";
 import { triggerToast } from "@/utils/trigger-toast";
@@ -14,7 +13,7 @@ const RadioButton = ({
   checked?: boolean;
   className?: string;
 }) => {
-  const innerColor = checked ? "#FF306E" : "white";
+  const innerColor = checked ? "#0684F9" : "white";
 
   return (
     <div
@@ -27,7 +26,7 @@ const RadioButton = ({
         <div
           className={`absolute inset-0 rounded-full transition-colors duration-200`}
           style={{
-            border: checked ? "2px solid #FF306E" : "1px solid #EAEAEA",
+            border: checked ? "2px solid #0684F9" : "1px solid #EAEAEA",
             backgroundColor: checked ? "#F5F5F7" : "#EAEAEA",
           }}
         />
@@ -102,7 +101,7 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "relative p-[4px] group md:min-w-[293px] w-full cursor-pointer overflow-hidden rounded-3xl",
+        "relative p-[1px] group md:min-w-[293px] w-full cursor-pointer overflow-hidden rounded-3xl",
         {
           "border border-[#D8D8D8]": !active,
         }
@@ -113,7 +112,7 @@ export const Card = ({
           className="absolute inset-[-50%] rounded-3xl z-10"
           style={{
             background:
-              "linear-gradient(90deg, #FFFFFF 30%, rgba(103, 103, 255, 0.1) 43%, #F06DFF 57%, #F1D789 70%)",
+              "#0684F9",
           }}
           animate={{
             rotate: [0, 360],
@@ -133,21 +132,18 @@ export const Card = ({
           "backdrop-blur-sm bg-opacity-95"
         )}
       >
-        {active && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Image src={layer} alt="layer" width={293} height={405} />
-          </div>
-        )}
         <div className="flex flex-col gap-4 z-20 w-full">
           <div className="flex items-center justify-between">
-            <Image src={icon} alt="icon" width={48} height={48} />
+            <div className="flex items-center justify-center p-2 rounded-xl bg-[linear-gradient(120deg,#D9EAFF_0%,#FFFFFF_83.33%)]">
+              <Image src={icon} alt="icon" width={48} height={48} />
+            </div>
             <RadioButton checked={active} />
           </div>
           <h2 className="text-lg font-semibold text-[#1B1B1B]">{title}</h2>
           <h3 className="text-[32px] font-semibold text-[#1B1B1B]">
-            {price} $XETRA
+            {price} $NEXORA
           </h3>
-          <span className="text-base text-[#FF306E] font-semibold">
+          <span className="text-base text-[#0684F9] font-semibold">
             For {credits} credits
           </span>
         </div>
@@ -162,12 +158,14 @@ export const Card = ({
           className={cn(
             "hover:scale-105 transition-all duration-250 ease-in-out border z-20 py-4 w-full border-[#EAEAEA] rounded-xl bg-[#FFF] shadow-[0px_7px_10px_0px_rgba(0,0,0,0.10)]",
             {
-              "bg-[linear-gradient(91deg,#FACC69_-0.26%,#FF8965_100.36%)]":
+              "bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)]":
                 active,
             }
           )}
         >
-          <span className="text-[#1B1B1B] text-base font-semibold">
+          <span className={cn("text-[#1B1B1B] text-base font-semibold", {
+            "text-white": active
+          })}>
             Pay now
           </span>
         </button>

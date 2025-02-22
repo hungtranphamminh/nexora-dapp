@@ -1,5 +1,7 @@
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M33.333 11.6667L6.66634 11.6667" stroke="#1B1B1B" stroke-width="2" stroke-linecap="square"/>
-<path d="M33.333 20L6.66634 20" stroke="#1B1B1B" stroke-width="2" stroke-linecap="square"/>
-<path d="M33.333 28.3333L6.66634 28.3333" stroke="#1B1B1B" stroke-width="2" stroke-linecap="square"/>
+<svg width="41" height="40" viewBox="0 0 41 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Linear / Essentional, UI / Hamburger Menu">
+<path id="Vector" d="M33.8333 11.6665L7.16665 11.6665" stroke="#AEAEAE" stroke-width="2" stroke-linecap="square"/>
+<path id="Vector_2" d="M33.8333 20L7.16665 20" stroke="#AEAEAE" stroke-width="2" stroke-linecap="square"/>
+<path id="Vector_3" d="M33.8333 28.3335L7.16665 28.3335" stroke="#AEAEAE" stroke-width="2" stroke-linecap="square"/>
+</g>
 </svg>

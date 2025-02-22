@@ -93,41 +93,29 @@ const ClaimSection = () => {
 
   return (
     <div className="flex md:flex-row flex-col gap-3 md:min-h-[308px] px-10">
-      <div className="p-[4px] flex h-full justify-between relative overflow-hidden flex-1 rounded-3xl">
+      <div className="p-[4px] flex h-full justify-between shadow-[0px_0px_24px_0px_rgba(16,24,40,0.04)] relative overflow-hidden flex-1 rounded-3xl">
         <motion.div
           className="absolute inset-[-50%] rounded-3xl z-10"
-          style={{
-            background:
-              "linear-gradient(90deg, #FFFFFF 30%, rgba(103, 103, 255, 0.1) 43%, #F06DFF 57%, #F1D789 70%)",
-          }}
-          animate={{
-            rotate: [0, 360],
-          }}
-          transition={{
-            duration: 8,
-            ease: "linear",
-            repeat: Infinity,
-          }}
         />
         <div
           className={cn(
-            "relative z-10 rounded-3xl h-full p-6 bg-[#FAFAFA] flex flex-col md:justify-between gap-4",
+            "relative z-10 rounded-3xl h-full p-6 bg-white flex flex-col md:justify-between gap-4",
             "backdrop-blur-sm bg-opacity-95 flex-1"
           )}
         >
           <div className="flex flex-col gap-3 items-center justify-center h-full">
             <Image src={pending} alt="pending" />
             <span className="text-sm font-medium text-[#666666]">My pending reward</span>
-            <h3 className="text-2xl text-[#1B1B1B] font-semibold text-center">{formattedRewards} XETRA</h3>
+            <h3 className="text-2xl text-[#1B1B1B] font-semibold text-center">{formattedRewards} NEXORA</h3>
           </div>
           <button
             disabled={isLoading || Number(claimableRewards) === 0}
             onClick={claimRewards}
             className={`
         hover:scale-105 transition-all duration-300 ease-in-out
-        bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)] p-[2px] w-full rounded-full ${isLoading || Number(claimableRewards) === 0 ? 'opacity-50' : ''}`}
+        bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)] p-[2px] w-full rounded-lg ${isLoading || Number(claimableRewards) === 0 ? 'opacity-50' : ''}`}
           >
-            <div className="flex items-center justify-center rounded-full px-8 py-1.5 bg-[#1B1B1B] text-white gap-2">
+            <div className="flex items-center justify-center rounded-full px-8 py-1.5 text-white gap-2">
               <span>
                 {isLoading ? "Claiming..." : "Claim reward"}
               </span>
@@ -135,13 +123,13 @@ const ClaimSection = () => {
           </button>
         </div>
       </div>
-      <div className="flex-1 bg-white rounded-[20px] p-6 overflow-hidden shadow-[0px_2px_12px_-2px_rgba(189,177,201,0.16)] flex flex-col gap-3">
+      <div className="flex-1 bg-white rounded-[20px] p-6 overflow-hidden shadow-[0px_0px_24px_0px_rgba(16,24,40,0.04)] flex flex-col gap-3">
         <div className="flex items-center gap-3">
           <Image src={eth} alt="eth" />
           <div className="flex flex-col gap-2">
-            <span className="text-sm text-[#666666] font-medium">My claimed XETRA</span>
+            <span className="text-sm text-[#666666] font-medium">My claimed NEXORA</span>
             <h1 className="text-xl text-[#1B1B1B] font-semibold">
-              {formattedAmount} XETRA
+              {formattedAmount} NEXORA
             </h1>
           </div>
         </div>
@@ -172,7 +160,7 @@ const ClaimSection = () => {
           </ResponsiveContainer>
         </div>
       </div>
-      <div className="flex-1 bg-white rounded-[20px] p-6 overflow-hidden shadow-[0px_2px_12px_-2px_rgba(189,177,201,0.16)] flex flex-col gap-3">
+      <div className="flex-1 bg-white rounded-[20px] p-6 overflow-hidden shadow-[0px_0px_24px_0px_rgba(16,24,40,0.04)] flex flex-col gap-3">
         <div className="flex items-center gap-3">
           <Image src={stack} alt="stack" />
           <div className="flex flex-col gap-2">
@@ -180,7 +168,7 @@ const ClaimSection = () => {
             <h1 className="text-xl text-[#1B1B1B] font-semibold">{Number(formattedTotalStaked).toLocaleString(undefined, {
               minimumFractionDigits: 0,
               maximumFractionDigits: 3,
-            })} $XETRA</h1>
+            })} $NEXORA</h1>
           </div>
         </div>
         <div className="h-full">

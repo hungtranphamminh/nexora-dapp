@@ -37,9 +37,9 @@ const Earn = () => {
   return (
     <main className="py-6 md:px-10 px-4 flex flex-col items-center gap-8 animate-slide-in-right">
       <div className="flex items-center justify-between w-full">
-        <div className="flex items-center md:gap-4 gap-2">
-          <Image src={earn} alt="earn" width={32} height={32} />
-          <h1 className="text-[#1B1B1B] md:text-[32px] text-2xl font-semibold">
+        <div className="flex items-center md:gap-2 gap-2">
+          <Image src={earn} alt="earn" width={60} height={60} />
+          <h1 className="text-[#1B1B1B] md:text-[32px] text-2xl pb-2 font-semibold">
             Earn
           </h1>
         </div>

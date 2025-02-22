@@ -1,10 +1,9 @@
-import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import "swiper/css";
+import "swiper/css/pagination";
+import { Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 
 interface SwiperCardProps {
   title: string;
@@ -49,7 +48,7 @@ const FeaturedAppsSwiper = ({ cards }: SwiperProps) => {
             className="!w-full !h-[382px] md:!h-[299px] overflow-y-hidden"
           >
             <div className="w-full cursor-pointer p-[1px] relative h-full">
-              <div className="absolute w-full h-full p-[2px] top-0 left-0 z-0 rounded-[34px] bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)]">
+              <div className="absolute w-full h-full p-[2px] top-0 left-0 z-0 rounded-[34px]">
                 <div className="w-full h-full relative">
                   <Image
                     src={card.cover}
@@ -93,8 +92,25 @@ const FeaturedAppsSwiper = ({ cards }: SwiperProps) => {
                     </p>
                     <button
                       onClick={() => router.push(card.link)}
-                    className="w-fit rounded-3xl p-1 bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)]">
-                      <div className="rounded-2xl px-10 py-2 text-[#0E121B] bg-white text-[16px] leading-6 font-semibold tracking-[-0.16px]">
+                      className="w-fit rounded-xl border border-[rgba(235,253,255,0.50)] 
+                      bg-[linear-gradient(180deg,rgba(235,253,255,0.50)_0%,rgba(142,201,255,0.50)_100%)]
+                      hover:scale-105
+                      hover:bg-[linear-gradient(180deg,rgba(235,253,255,0.50)_0%,rgba(142,201,255,0.50)_100%)]
+                      transition-all duration-300 ease-in-out
+                      p-1 shadow-[4px_4px_32px_0px_rgba(35,98,144,0.12)]">
+                      <div className="rounded-lg px-10 py-2 text-[#0E121B] bg-white flex gap-2 items-center text-[16px] leading-6 font-semibold tracking-[-0.16px]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                          <g clip-path="url(#clip0_18061_34009)">
+                            <path fillRule="evenodd" clipRule="evenodd" d="M13.7162 12.4899C10.0606 12.4899 7.10808 9.52566 7.10808 5.88184C7.10808 9.52566 4.14382 12.4899 0.5 12.4899C4.14382 12.4899 7.10808 15.4425 7.10808 19.0863C7.10808 15.4425 10.0606 12.4899 13.7162 12.4899Z" fill="#0684F9" />
+                            <path fillRule="evenodd" clipRule="evenodd" d="M20.5 15.8992C18.4965 15.8992 16.8796 14.2706 16.8796 12.2788C16.8796 14.2706 15.251 15.8992 13.2592 15.8992C15.251 15.8992 16.8796 17.5161 16.8796 19.5196C16.8796 17.5161 18.4965 15.8992 20.5 15.8992Z" fill="#0684F9" />
+                            <path fillRule="evenodd" clipRule="evenodd" d="M18.4145 4.88586C15.9775 4.88586 14.0091 2.91749 14.0091 0.480469C14.0091 2.91749 12.0407 4.88586 9.6037 4.88586C12.0407 4.88586 14.0091 6.85422 14.0091 9.29125C14.0091 6.85422 15.9775 4.88586 18.4145 4.88586Z" fill="#0684F9" />
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_18061_34009">
+                              <rect width="20" height="20" fill="white" transform="translate(0.5)" />
+                            </clipPath>
+                          </defs>
+                        </svg>
                         Try Now
                       </div>
                     </button>

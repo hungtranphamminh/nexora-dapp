@@ -11,12 +11,12 @@ const Stake = () => {
       <div className="md:flex justify-between md:px-10 px-4">
         {/* header */}
         <h1
-          className="flex items-center justify-start gap-4 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
+          className="flex items-center justify-start gap-2 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
          h-16
       "
         >
-          <Image src={myAppsIcon} alt="Explore" width={32} height={32} />
-          <span>Stake</span>
+          <Image src={myAppsIcon} alt="Explore" width={60} height={60} />
+          <span className="pb-2">Stake</span>
         </h1>
 
         {/* user credits */}
