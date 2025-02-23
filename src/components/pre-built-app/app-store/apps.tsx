@@ -347,9 +347,9 @@ export const AppComponents: AppRegistry = {
   AlchemyLab: {
     id: "token_001",
     component: dynamic(() => import("./token/lab"), {
-      loading: () => <AppLoadingState title="Xetra Ai Lab" />,
+      loading: () => <AppLoadingState title="Nexora Ai Lab" />,
     }),
-    title: "Xetra AI Lab",
+    title: "Nexora AI Lab",
     icon: "🧪",
     width: 700,
     height: 700,

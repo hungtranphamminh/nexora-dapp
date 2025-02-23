@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 interface NewsArticle {
   id: string;
@@ -10,11 +10,11 @@ interface NewsArticle {
   icon: string;
   author: string;
   timestamp: string;
-  priority: 'normal' | 'urgent' | 'royal-decree';
+  priority: "normal" | "urgent" | "royal-decree";
   likes: number;
 }
 
-type NewsCategory = 'royal' | 'magic' | 'quest' | 'market' | 'creature';
+type NewsCategory = "royal" | "magic" | "quest" | "market" | "creature";
 
 interface CategoryMetadata {
   name: string;
@@ -26,97 +26,106 @@ const CATEGORIES: Record<NewsCategory, CategoryMetadata> = {
   royal: {
     name: "Royal Affairs",
     icon: "👑",
-    color: "from-yellow-500/20 to-yellow-900/20"
+    color: "from-yellow-500/20 to-yellow-900/20",
   },
   magic: {
     name: "Arcane Updates",
     icon: "🔮",
-    color: "from-purple-500/20 to-purple-900/20"
+    color: "from-purple-500/20 to-purple-900/20",
   },
   quest: {
     name: "Quest Board",
     icon: "⚔️",
-    color: "from-red-500/20 to-red-900/20"
+    color: "from-red-500/20 to-red-900/20",
   },
   market: {
     name: "Market Watch",
     icon: "⚖️",
-    color: "from-green-500/20 to-green-900/20"
+    color: "from-green-500/20 to-green-900/20",
   },
   creature: {
     name: "Creature Sightings",
     icon: "🐲",
-    color: "from-blue-500/20 to-blue-900/20"
-  }
+    color: "from-blue-500/20 to-blue-900/20",
+  },
 };
 
 const MOCK_NEWS: NewsArticle[] = [
   {
-    id: '1',
+    id: "1",
     title: "Royal Dragon Tamer Position Now Open",
-    content: "The Royal Court seeks an experienced dragon tamer following an... unfortunate incident with the previous one. Fireproof equipment provided.",
-    category: 'royal',
+    content:
+      "The Royal Court seeks an experienced dragon tamer following an... unfortunate incident with the previous one. Fireproof equipment provided.",
+    category: "royal",
     icon: "🐉",
     author: "Royal Herald",
     timestamp: "2 hours ago",
-    priority: 'royal-decree',
-    likes: 245
+    priority: "royal-decree",
+    likes: 245,
   },
   {
-    id: '2',
+    id: "2",
     title: "Enchanted Forest Trading Prices Soar",
-    content: "Unicorn horn prices have doubled following recent shortage. Market experts blame increased demand from potion makers.",
-    category: 'market',
+    content:
+      "Unicorn horn prices have doubled following recent shortage. Market experts blame increased demand from potion makers.",
+    category: "market",
     icon: "📈",
     author: "Market Sage",
     timestamp: "4 hours ago",
-    priority: 'normal',
-    likes: 122
+    priority: "normal",
+    likes: 122,
   },
   {
-    id: '3',
+    id: "3",
     title: "New Spell Discovery: Turn Lead to... Copper",
-    content: "Apprentice accidentally discovers new transmutation spell. Senior xetra remain unimpressed.",
-    category: 'magic',
+    content:
+      "Apprentice accidentally discovers new transmutation spell. Senior Nexora remain unimpressed.",
+    category: "magic",
     icon: "⚗️",
     author: "Arcane Times",
     timestamp: "1 day ago",
-    priority: 'normal',
-    likes: 89
+    priority: "normal",
+    likes: 89,
   },
   {
-    id: '4',
+    id: "4",
     title: "URGENT: Dragon Spotted Near Capital",
-    content: "Large red dragon seen circling the capital. Citizens advised to keep valuable livestock indoors and avoid wearing shiny objects.",
-    category: 'creature',
+    content:
+      "Large red dragon seen circling the capital. Citizens advised to keep valuable livestock indoors and avoid wearing shiny objects.",
+    category: "creature",
     icon: "🚨",
     author: "City Watch",
     timestamp: "1 hour ago",
-    priority: 'urgent',
-    likes: 567
+    priority: "urgent",
+    likes: 567,
   },
   {
-    id: '5',
+    id: "5",
     title: "Hero Needed: Ancient Tomb Discovered",
-    content: "Adventurers sought for exploration of newly discovered tomb. Previous expedition returned screaming something about 'too many teeth.'",
-    category: 'quest',
+    content:
+      "Adventurers sought for exploration of newly discovered tomb. Previous expedition returned screaming something about 'too many teeth.'",
+    category: "quest",
     icon: "⚔️",
     author: "Adventurers' Guild",
     timestamp: "12 hours ago",
-    priority: 'normal',
-    likes: 334
-  }
+    priority: "normal",
+    likes: 334,
+  },
 ];
 
 const RealmHerald: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<NewsCategory | 'all'>('all');
-  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<
+    NewsCategory | "all"
+  >("all");
+  const [searchTerm, setSearchTerm] = useState("");
   const [likedArticles, setLikedArticles] = useState<Set<string>>(new Set());
 
-  const filteredNews = MOCK_NEWS.filter(article => {
-    const matchesCategory = selectedCategory === 'all' || article.category === selectedCategory;
-    const matchesSearch = article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         article.content.toLowerCase().includes(searchTerm.toLowerCase());
+  const filteredNews = MOCK_NEWS.filter((article) => {
+    const matchesCategory =
+      selectedCategory === "all" || article.category === selectedCategory;
+    const matchesSearch =
+      article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      article.content.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -160,11 +169,13 @@ const RealmHerald: React.FC = () => {
 
           <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => setSelectedCategory('all')}
+              onClick={() => setSelectedCategory("all")}
               className={`px-4 py-2 rounded-full transition-all duration-300
-                       ${selectedCategory === 'all'
-                         ? 'bg-blue-500/30 scale-105'
-                         : 'bg-slate-700/50 hover:bg-slate-700'}`}
+                       ${
+                         selectedCategory === "all"
+                           ? "bg-blue-500/30 scale-105"
+                           : "bg-slate-700/50 hover:bg-slate-700"
+                       }`}
             >
               📰 All News
             </button>
@@ -173,9 +184,11 @@ const RealmHerald: React.FC = () => {
                 key={key}
                 onClick={() => setSelectedCategory(key as NewsCategory)}
                 className={`px-4 py-2 rounded-full transition-all duration-300
-                         ${selectedCategory === key
-                           ? 'bg-blue-500/30 scale-105'
-                           : 'bg-slate-700/50 hover:bg-slate-700'}`}
+                         ${
+                           selectedCategory === key
+                             ? "bg-blue-500/30 scale-105"
+                             : "bg-slate-700/50 hover:bg-slate-700"
+                         }`}
               >
                 {category.icon} {category.name}
               </button>
@@ -190,8 +203,16 @@ const RealmHerald: React.FC = () => {
               key={article.id}
               className={`p-4 rounded-lg transition-all duration-300 hover:scale-[1.02]
                        bg-gradient-to-r ${CATEGORIES[article.category].color}
-                       ${article.priority === 'urgent' ? 'border-2 border-red-500 animate-pulse' : ''}
-                       ${article.priority === 'royal-decree' ? 'border-2 border-yellow-500' : ''}`}
+                       ${
+                         article.priority === "urgent"
+                           ? "border-2 border-red-500 animate-pulse"
+                           : ""
+                       }
+                       ${
+                         article.priority === "royal-decree"
+                           ? "border-2 border-yellow-500"
+                           : ""
+                       }`}
             >
               <div className="flex items-start justify-between mb-2">
                 <div>
@@ -208,21 +229,24 @@ const RealmHerald: React.FC = () => {
                   className="flex items-center space-x-1 px-2 py-1 rounded
                            bg-slate-700/50 hover:bg-slate-700 transition-colors"
                 >
-                  <span>{likedArticles.has(article.id) ? '❤️' : '🤍'}</span>
-                  <span>{article.likes + (likedArticles.has(article.id) ? 1 : 0)}</span>
+                  <span>{likedArticles.has(article.id) ? "❤️" : "🤍"}</span>
+                  <span>
+                    {article.likes + (likedArticles.has(article.id) ? 1 : 0)}
+                  </span>
                 </button>
               </div>
               <p className="text-gray-200">{article.content}</p>
               <div className="mt-2 flex items-center space-x-2">
                 <span className="text-sm bg-slate-700/50 px-2 py-1 rounded">
-                  {CATEGORIES[article.category].icon} {CATEGORIES[article.category].name}
+                  {CATEGORIES[article.category].icon}{" "}
+                  {CATEGORIES[article.category].name}
                 </span>
-                {article.priority === 'urgent' && (
+                {article.priority === "urgent" && (
                   <span className="text-sm bg-red-500/20 px-2 py-1 rounded text-red-300">
                     🚨 Urgent
                   </span>
                 )}
-                {article.priority === 'royal-decree' && (
+                {article.priority === "royal-decree" && (
                   <span className="text-sm bg-yellow-500/20 px-2 py-1 rounded text-yellow-300">
                     👑 Royal Decree
                   </span>

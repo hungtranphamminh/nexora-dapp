@@ -28,11 +28,11 @@ export const metadata: Metadata = {
   // metadataBase: new URL("https://dashboard.cellprotocol.science/"),
   title: "No Code. No Boundaries.Infinite Creativity.",
   description:
-    "Turn your AI dreams into reality with Xetra AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain.",
+    "Turn your AI dreams into reality with Nexora AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain.",
   openGraph: {
     title: "No Code. No Boundaries.Infinite Creativity.",
     description:
-      "Turn your AI dreams into reality with Xetra AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain.",
+      "Turn your AI dreams into reality with Nexora AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain.",
     // url: new URL("https://dashboard.cellprotocol.science/")
   },
 };
@@ -51,7 +51,7 @@ export default async function RootLayout({
         <title>No Code. No Boundaries.Infinite Creativity.</title>
         <meta
           name="description"
-          content="Turn your AI dreams into reality with Xetra AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain."
+          content="Turn your AI dreams into reality with Nexora AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain."
         />
         <meta property="og:image" content="./opengraph-image.jpg"></meta>
         {/* <meta property="og:url" content="https://dashboard.cellprotocol.science"></meta> */}
@@ -62,7 +62,7 @@ export default async function RootLayout({
         {/* <meta property="og:site_name" content="https://dashboard.cellprotocol.science"></meta> */}
         <meta
           property="og:description"
-          content="Turn your AI dreams into reality with Xetra AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain."
+          content="Turn your AI dreams into reality with Nexora AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain."
         />
         <link
           rel="apple-touch-icon"

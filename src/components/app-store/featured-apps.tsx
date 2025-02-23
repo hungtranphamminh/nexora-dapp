@@ -34,7 +34,7 @@ export default function FeaturedApps() {
     {
       title: "Song Maker",
       description:
-        "Turn your ideas, themes, or keywords into your personal song in minutes. Share your creativity, and let Xetra AI help craft lyrics that speak to you, and bring your unique melody to life.",
+        "Turn your ideas, themes, or keywords into your personal song in minutes. Share your creativity, and let Nexora AI help craft lyrics that speak to you, and bring your unique melody to life.",
       icon: thirdIcon.src,
       cover: cover3Icon.src,
       link: "?type=song-maker&og=store",

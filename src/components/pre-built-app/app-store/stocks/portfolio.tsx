@@ -103,7 +103,7 @@ export default function PortfolioPotions() {
 
       <div className="relative">
         <h2 className="text-2xl font-serif text-center mb-6 text-violet-300">
-          Portfolio Xetra AI Lab
+          Portfolio Nexora AI Lab
         </h2>
 
         {/* Ingredients Grid */}

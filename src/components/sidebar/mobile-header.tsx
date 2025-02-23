@@ -24,7 +24,7 @@ export default function MobileHeader({
         <div className="flex items-center gap-3">
           <Image src={logoIcon} alt="icon logo" width={32} height={32} />
           <div className="text-[24px] leading-normal font-semibold text-white font-neueHass">
-            Xetra AI
+            Nexora AI
           </div>
         </div>
       </div>

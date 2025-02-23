@@ -104,7 +104,7 @@ const Step1 = () => {
             Deploy an agent
           </div>
           <div className="text-[#666666] text-base font-normal  leading-normal">
-            Fill in the details and launch your token into the Xetra
+            Fill in the details and launch your token into the Nexora
           </div>
         </div>
       </div>

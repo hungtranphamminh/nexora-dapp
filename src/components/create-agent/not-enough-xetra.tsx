@@ -215,7 +215,7 @@ export default function NotEnoughXetraDialog() {
         </div>
         <div className="self-stretch h-[77px] flex-col justify-start items-center gap-2 flex">
           <div className="text-center text-[#1b1b1b] text-2xl font-semibold font-inter">
-            Not Enough XETRA 😔
+            Not Enough NEXORA 😔
           </div>
           <div className="self-stretch text-center text-[#666666] text-sm font-normal font-inter leading-tight">
             Make sure your wallet is connected and has sufficient funds before
@@ -223,7 +223,10 @@ export default function NotEnoughXetraDialog() {
           </div>
         </div>
         <DialogClose asChild>
-          <Button variant={"ghost"} className="self-stretch px-6 py-3 bg-[#eaeaea] rounded-[999px] justify-center items-center gap-2 inline-flex overflow-hidden">
+          <Button
+            variant={"ghost"}
+            className="self-stretch px-6 py-3 bg-[#eaeaea] rounded-[999px] justify-center items-center gap-2 inline-flex overflow-hidden"
+          >
             <div className="text-[#1b1b1b] text-sm font-semibold font-inter leading-tight">
               Close
             </div>

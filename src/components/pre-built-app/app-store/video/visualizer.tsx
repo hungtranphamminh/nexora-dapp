@@ -259,7 +259,7 @@ const MusicVisualizerApp: React.FC<MusicVisualizerProps> = ({ className }) => {
       {/* Header */}
       <div className="p-4 bg-gray-800/50 border-b border-amber-400/20 flex items-center justify-between">
         <h2 className="text-amber-400 font-pixelated text-lg">
-          Xetra AI Visualizer v1.0
+          Nexora AI Visualizer v1.0
         </h2>
         <div className="w-3 h-3 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#FBBF24]" />
       </div>
