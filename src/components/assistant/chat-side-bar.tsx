@@ -39,12 +39,18 @@ const ChatItem: React.FC<ChatItemProps> = ({
 }) => (
   <div
     onClick={() => onSelect(conversation.id)}
-    className={`py-2 px-3 rounded-lg cursor-pointer hover:bg-gray-100 ${
-      isActive ? "bg-[#EAEAEA]" : ""
-    }`}
+    className={`py-2 px-3 rounded-xl cursor-pointer hover:bg-[rgba(6,132,249,0.05)] ${
+      isActive
+        ? "bg-[rgba(6,132,249,0.05)] border-[rgba(6,132,249,0.16)]"
+        : "border-[#EAEAEA]"
+    }
+     border my-3
+    `}
   >
     <div className="w-full items-center flex justify-between">
-      <h3 className="text-sm font-semibold truncate">{conversation.title}</h3>
+      <h3 className="text-sm font-semibold truncate tracking-[-0.14px] text-[#1B1B1B]">
+        {conversation.title}
+      </h3>
       <div ref={dropdownRef} className="relative">
         <button onClick={(e) => onDotsClick(e, conversation.id)}>
           <Image

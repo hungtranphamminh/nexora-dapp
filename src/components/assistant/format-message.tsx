@@ -1,5 +1,10 @@
 import React from "react";
 import { marked } from "marked";
+import avatarIcon from "@/images/sidebar/profile.png";
+import logoIcon from "@/images/sidebar/logo.svg";
+import copyIcon from "@/images/assistant/copy.svg";
+import likeIcon from "@/images/assistant/like.svg";
+import Image from "next/image";
 
 interface Token {
   symbol: string;
@@ -159,41 +164,76 @@ const Message = ({
   const elements = parseContent(content);
 
   return (
-    <div
-      className={`flex ${role === "user" ? "justify-end" : "justify-start"}`}
-    >
+    <div className={`flex justify-start`}>
       <div
-        className={`max-w-[80%] rounded-[20px] py-3 px-4 ${
-          role === "user" ? "bg-[rgba(255,48,110,0.16)]" : "bg-white shadow"
+        className={`max-w-[80%] rounded-[16px] flex items-start gap-4 py-3 px-4 ${
+          role === "user" ? "" : "bg-white shadow"
         }`}
       >
-        {elements.map((element, index) => (
-          <div key={index} className="">
-            {element.type === "token-grid" ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {element.content.tokens.map((token: Token, i: number) => (
-                  <TokenCard key={`${token.symbol}-${i}`} token={token} />
-                ))}
-              </div>
-            ) : (
-              <div
-                className=" break-words prose prose-sm max-w-none
+        {/* Avatar */}
+        <div className=" shrink-0">
+          {role === "user" ? (
+            <Image
+              src={avatarIcon}
+              alt="logo"
+              width={32}
+              height={32}
+              className="rounded-full"
+            />
+          ) : (
+            <Image
+              src={logoIcon}
+              alt="logo"
+              width={32}
+              height={32}
+              className="rounded-full"
+            />
+          )}
+        </div>
+        {/* Chat content */}
+        <div>
+          <div>
+            {elements.map((element, index) => (
+              <div key={index} className="">
+                {element.type === "token-grid" ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {element.content.tokens.map((token: Token, i: number) => (
+                      <TokenCard key={`${token.symbol}-${i}`} token={token} />
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    className=" break-words prose prose-sm max-w-none
       prose-headings:mt-2 prose-headings:mb-1 
       prose-p:my-1 
       prose-ul:my-1 prose-ul:pl-4 
       prose-li:my-0
       prose-strong:font-semibold"
-                dangerouslySetInnerHTML={{ __html: element.content }}
-              />
-            )}
+                    dangerouslySetInnerHTML={{ __html: element.content }}
+                  />
+                )}
+              </div>
+            ))}
           </div>
-        ))}
-        <div
-          className={`text-xs mt-2 ${
-            role === "user" ? "text-white/70" : "text-gray-400"
-          }`}
-        >
-          {/* {new Date(createdAt).toLocaleString()} */}
+          {role !== "user" && (
+            <div className="flex items-center justify-start gap-3">
+              <button onClick={() => {}}>
+                <Image src={copyIcon} alt="copy" width={16} height={16} />
+              </button>
+              <button onClick={() => {}}>
+                <Image src={likeIcon} alt="like" width={16} height={16} />
+              </button>
+              <button onClick={() => {}}>
+                <Image
+                  src={likeIcon}
+                  alt="dislike"
+                  className="rotate-180"
+                  width={16}
+                  height={16}
+                />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

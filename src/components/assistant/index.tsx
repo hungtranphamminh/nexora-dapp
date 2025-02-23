@@ -30,7 +30,8 @@ interface Conversation {
 }
 
 export default function AiChatComponent() {
-  const baseURL = process.env.NEXT_PUBLIC_ASSITANT_URL || "localhost:3007";
+  const baseURL =
+    process.env.NEXT_PUBLIC_ASSITANT_URL || "http://localhost:3007/";
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -140,7 +141,7 @@ export default function AiChatComponent() {
     if (!address) return;
     try {
       setIsCreatingNewChat(true);
-      const response = await fetch("${baseURL}ai/conversation", {
+      const response = await fetch(`${baseURL}ai/conversation`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: address }),
@@ -210,7 +211,7 @@ export default function AiChatComponent() {
     });
 
     try {
-      const url = new URL("${baseURL}ai/chat");
+      const url = new URL(`${baseURL}ai/chat`);
       url.searchParams.append("message", messageTrimmed);
       url.searchParams.append("conversationId", currentConversation);
 
@@ -346,6 +347,7 @@ export default function AiChatComponent() {
         <div className="w-full">
           {currentConversation && (
             <div className="w-screen md:w-full">
+              {/* Suggested prompts */}
               <div className="flex justify-center md:mb-0 mb-2 w-[calc(100%-32px)] md:w-[calc(100%-80px)] md:px-8 px-4">
                 <div className="flex w-full overflow-x-auto no-scrollbar md:flex-wrap gap-4">
                   {suggestions.map((suggestion, index) => (
@@ -368,63 +370,60 @@ export default function AiChatComponent() {
                   ))}
                 </div>
               </div>
+
               <div className="p-4 md:p-8">
+                {/* Raw message input */}
                 <div
-                  className={`w-full rounded-3xl p-0.5 ${
+                  className={`w-full relative bg-white rounded-2xl ${
                     !currentConversation ? "opacity-50" : ""
                   }`}
                   style={{
-                    background: "linear-gradient(to right, #6767FF, #F06DFF)",
+                    boxShadow: "0px 11px 16px 0px rgba(0, 0, 0, 0.06)",
                   }}
                 >
-                  <div className="relative rounded-[22px] bg-white">
-                    <Textarea
-                      placeholder={
-                        currentConversation
-                          ? "Type your message here..."
-                          : "Select or start a chat to begin messaging"
+                  <Textarea
+                    placeholder={
+                      currentConversation
+                        ? "Message Nexora AI"
+                        : "Select or start a chat to begin messaging"
+                    }
+                    className="min-h-[100px] resize-none border-none bg-transparent p-4 font-inter text-base tracking-[-0.32px]"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    disabled={!currentConversation}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSend(e);
                       }
-                      className="min-h-[100px] resize-none border-none bg-transparent p-4 font-inter text-base"
-                      value={input}
-                      onChange={(e) => setInput(e.target.value)}
-                      disabled={!currentConversation}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && !e.shiftKey) {
-                          e.preventDefault();
-                          handleSend(e);
-                        }
-                      }}
-                    />
-                    <Button
-                      size="icon"
-                      className="absolute bottom-4 right-4 rounded-full"
-                      onClick={handleSend}
-                      disabled={!address || isLoading || !currentConversation}
-                    >
-                      {isLoading ? (
-                        <svg
-                          className="animate-spin h-5 w-5"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          />
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                          />
-                        </svg>
-                      ) : (
-                        <Image src={send} alt="send" width={24} height={24} />
-                      )}
-                    </Button>
-                  </div>
+                    }}
+                  />
+                  <Button
+                    size="icon"
+                    className="absolute bottom-4 right-4 rounded-[16px]"
+                    onClick={handleSend}
+                    disabled={!address || isLoading || !currentConversation}
+                  >
+                    {isLoading ? (
+                      <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                        />
+                      </svg>
+                    ) : (
+                      <Image src={send} alt="send" width={24} height={24} />
+                    )}
+                  </Button>
                 </div>
               </div>
             </div>
@@ -437,6 +436,9 @@ export default function AiChatComponent() {
         className={`${
           isSidebarOpen ? "md:w-64 w-full h-full z-10" : "w-0"
         } bg-white transition-all duration-300 overflow-hidden flex md:relative absolute flex-col border-r border-gray-200`}
+        style={{
+          boxShadow: "4px 0px 32px 0px rgba(174, 174, 174, 0.32) inset",
+        }}
       >
         <div className="flex justify-between items-end">
           <h1 className="text-[#1B1B1B] text-2xl font-semibold pt-8 px-3 md:text-center text-start">
