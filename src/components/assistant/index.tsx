@@ -398,32 +398,50 @@ export default function AiChatComponent() {
                       }
                     }}
                   />
-                  <Button
-                    size="icon"
-                    className="absolute bottom-4 right-4 rounded-[16px]"
-                    onClick={handleSend}
-                    disabled={!address || isLoading || !currentConversation}
-                  >
-                    {isLoading ? (
-                      <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                        />
-                      </svg>
-                    ) : (
-                      <Image src={send} alt="send" width={24} height={24} />
-                    )}
-                  </Button>
+                  <div className="absolute bottom-4 right-4 flex items-center gap-8">
+                    <span
+                      className={`text-base font-medium ${
+                        input.length > 2000 ? "text-red-500" : "text-[#AEAEAE]"
+                      }`}
+                    >
+                      {input.length}/2000
+                    </span>
+
+                    <Button
+                      size="icon"
+                      className="rounded-[16px]"
+                      onClick={handleSend}
+                      disabled={
+                        !address ||
+                        isLoading ||
+                        !currentConversation ||
+                        input.length > 2000
+                      }
+                    >
+                      {isLoading ? (
+                        <svg
+                          className="animate-spin h-5 w-5"
+                          viewBox="0 0 24 24"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          />
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                          />
+                        </svg>
+                      ) : (
+                        <Image src={send} alt="send" width={24} height={24} />
+                      )}
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
