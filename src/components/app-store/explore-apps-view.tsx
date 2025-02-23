@@ -1,5 +1,5 @@
 import exploreIcon from "@/images/app-store/explore.svg";
-import { BarChart2, Code, Grid, Newspaper, Package, Pencil, Ruler, Scissors, TrendingUp } from "lucide-react";
+import { BarChart2, Building2, Grid, Map, MessageCircle, Tv, Volleyball } from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -13,13 +13,11 @@ export default function ExploreAppsView() {
 
   const NAVIGATION_ITEMS = [
     { icon: Grid, label: "All" },
-    { icon: TrendingUp, label: "Trending" },
-    { icon: Pencil, label: "Writing" },
-    { icon: Ruler, label: "Featured" },
-    { icon: Code, label: "Programming" },
-    { icon: Package, label: "Web3" },
-    { icon: Scissors, label: "Tools" },
-    { icon: Newspaper, label: "News" },
+    { icon: Volleyball, label: "Sports" },
+    { icon: MessageCircle, label: "Chat" },
+    { icon: Tv, label: "Media Player" },
+    { icon: Map, label: "Maps" },
+    { icon: Building2, label: "City" },
     { icon: BarChart2, label: "Text Analysis" }
   ];
 
