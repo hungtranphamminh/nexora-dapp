@@ -1,9 +1,9 @@
-import Image from "next/image";
-import UserCredits from "../user-credits";
 import arrowIcon from "@/images/pre-built-app/arrow-left.svg";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { getAppById } from "./app-store/apps";
 import React, { useState } from "react";
+import UserCredits from "../user-credits";
+import { getAppById } from "./app-store/apps";
 
 export default function PrebuiltApp() {
   const router = useRouter();
@@ -43,7 +43,7 @@ export default function PrebuiltApp() {
           className="px-2 pt-2 pb-[16px] rounded-3xl max-w-[calc(100%-60px)] max-h-[calc(100%-60px)] 
           overflow-y-auto flex flex-col items-end 
           transition-all duration-300 ease-in-out
-        bg-[linear-gradient(153deg,#FFF4F4_14.31%,#6767FF_79.97%,#F06DFF_89.07%,#F1D789_100.43%)]
+        bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)]
         "
         >
           <div className="w-full max-h-[calc(100%-60px)] overflow-y-scroll custom-scrollbar rounded-3xl relative">
@@ -52,9 +52,9 @@ export default function PrebuiltApp() {
                 <button
                   onClick={() => setIsGameStarted(true)}
                   className="hover:scale-105 transition-all duration-200 ease-in-out
-              p-[3px] rounded-full bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)]"
+              p-[3px] rounded-xl bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)]"
                 >
-                  <div className="px-10 py-3 text-[#FFF] text-[16px] font-semibold leading-6 tracking-[-0.16px] bg-primary-black rounded-full">
+                  <div className="px-10 py-3 text-[#FFF] text-[16px] font-semibold leading-6 tracking-[-0.16px">
                     Start Game
                   </div>
                 </button>

@@ -200,10 +200,7 @@ export default function CategorizedApps({ category }: { category: string }) {
   };
 
   return (
-    <div
-      className="
-    "
-    >
+    <div>
       <div className="w-full  flex flex-col gap-y-8">
         {category === "All" ? (
           Object.keys(MOCK_DATA).map((category) => (

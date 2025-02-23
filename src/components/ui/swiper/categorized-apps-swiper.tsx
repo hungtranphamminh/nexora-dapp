@@ -1,10 +1,9 @@
-import Image from "next/image";
-import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import "swiper/css";
 import arrowIcon from "@/images/app-store/arrow-right.svg";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import "swiper/css";
+import { Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 
 interface SwiperCardProps {
   title: string;
@@ -51,8 +50,7 @@ const CategorizedAppsSwiper = ({ category, cards }: SwiperProps) => {
         {cards.map((card, index) => (
           <SwiperSlide key={index} className="!w-[260px]">
             <div
-              className="w-full p-1 rounded-3xl relative group
-            "
+              className="w-full rounded-3xl relative group min-h-[347px]"
             >
               <div
                 className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)] rounded-3xl opacity-0
@@ -61,7 +59,7 @@ const CategorizedAppsSwiper = ({ category, cards }: SwiperProps) => {
               "
               ></div>
 
-              <div className="bg-white rounded-2xl shadow-sm relative z-20">
+              <div className="bg-white rounded-2xl shadow-sm z-20 h-full">
                 {card.cover && (
                   <div className="w-full h-full absolute top-0 left-0 rounded-2xl">
                     <div className="w-full h-full relative">
@@ -75,25 +73,29 @@ const CategorizedAppsSwiper = ({ category, cards }: SwiperProps) => {
                     </div>
                   </div>
                 )}
+                <div className="absolute top-3 left-3 bg-[rgba(255,255,255,0.50)] font-semibold text-lg text-white backdrop-blur-[10px] rounded-xl py-3 px-4 shadow-[0px_4px_10px_0px_#FFF_inset]">
+                  {index}
+                </div>
 
-                <div className="w-full h-full px-6 pb-4 relative z-20 rounded-2xl pt-16 bg-gradient-to-t from-black via-black via-[20%] to-transparent">
+                <div className="w-full h-full  flex flex-col justify-end px-4 pb-4 z-30 absolute rounded-2xl pt-16 bg-gradient-to-t from-black via-black via-[20%] to-transparent">
                   {/* app title */}
                   <h3 className="font-semibold text-[16px] leading-6 tracking-[-0.16px] text-white mb-1.5 mt-4">
                     {card.title}
                   </h3>
 
                   {/* app description */}
-                  <p className="text-[#fff] text-[12px] leading-4 font-normal tracking-[-0.12px] h-[48px] line-clamp-3">
+                  <p className="text-[#AEAEAE] text-[12px] leading-4 font-normal tracking-[-0.12px] h-[48px] line-clamp-3">
                     {card.description}
                   </p>
 
                   {/* app button */}
                   <button
                     onClick={() => handleTryApp(card.id, card.type)}
-                    className="mt-8 bg- rounded-3xl p-1 bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)]"
+                    className="mt-8 w-full rounded-xl py-2 flex items-center justify-center gap-2 p-1 bg-white hover:opacity-70 transition-opacity"
                   >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8.81931 0.1875C7.6016 6.80199 6.61444 7.7891 0 9.00681C6.61449 10.2245 7.6016 11.2116 8.81931 17.8261C10.037 11.2116 11.0241 10.2245 17.6386 9.00681C11.0241 7.7891 10.037 6.80199 8.81931 0.1875Z" fill="#7D52F4"></path><path d="M18.3914 12.5957C17.6171 16.8023 16.9892 17.4301 12.7827 18.2044C16.9892 18.9788 17.6171 19.6067 18.3914 23.8132C19.1658 19.6067 19.7937 18.9788 24.0001 18.2044C19.7936 17.4301 19.1658 16.8023 18.3914 12.5957Z" fill="#7D52F4"></path></svg>
                     <div
-                      className="rounded-2xl px-8 py-1.5 text-[#0E121B] bg-white
+                      className="text-[#0E121B
                   text-[14px] leading-5 font-semibold tracking-[-0.14px]
                 "
                     >

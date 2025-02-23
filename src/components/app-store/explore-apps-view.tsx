@@ -1,105 +1,85 @@
-import Image from "next/image";
-import FeaturedApps from "./featured-apps";
-import TrendingApps from "./trending-apps";
 import exploreIcon from "@/images/app-store/explore.svg";
-import sportsIcon from "@/images/app-store/categories/sports.svg";
-import mapsIcon from "@/images/app-store/categories/maps.svg";
-import web3Icon from "@/images/app-store/categories/web3.svg";
-import textIcon from "@/images/app-store/categories/text.svg";
-import { useRouter } from "next/navigation";
-
-const MOCK_TOP_CATEGORIES = [
-  {
-    title: "Web3",
-    icon: web3Icon,
-    category: "All",
-  },
-  {
-    title: "Sports",
-    icon: sportsIcon,
-    category: "Sports",
-  },
-  {
-    title: "Maps",
-    icon: mapsIcon,
-    category: "Maps",
-  },
-  {
-    title: "Text",
-    icon: textIcon,
-    category: "Text Analysis",
-  },
-];
+import { BarChart2, Code, Grid, Newspaper, Package, Pencil, Ruler, Scissors, TrendingUp } from "lucide-react";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import CategorizedApps from "./categorized-apps";
+import FeaturedApps from "./featured-apps";
 
 export default function ExploreAppsView() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const tag = searchParams.get("search");
+
+  const NAVIGATION_ITEMS = [
+    { icon: Grid, label: "All" },
+    { icon: TrendingUp, label: "Trending" },
+    { icon: Pencil, label: "Writing" },
+    { icon: Ruler, label: "Featured" },
+    { icon: Code, label: "Programming" },
+    { icon: Package, label: "Web3" },
+    { icon: Scissors, label: "Tools" },
+    { icon: Newspaper, label: "News" },
+    { icon: BarChart2, label: "Text Analysis" }
+  ];
+
+  const handleSelectCategory = (category: string) => {
+    router.push(`?type=store&search=${category}`);
+  };
+
+  useEffect(() => {
+    if (tag && !NAVIGATION_ITEMS.map((item) => item.label).includes(tag)) {
+      handleSelectCategory("All");
+    }
+  }, [tag]);
 
   return (
-    <div
-      className="w-full flex flex-col gap-6 pb-10 md:pb-0 relative h-[calc(100vh-4rem)] overflow-y-auto
-    "
-    >
-      {/* header */}
-      <h1
-        className="flex items-center justify-start gap-4 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
-        md:px-10 px-4
-      "
-      >
-        <Image src={exploreIcon} alt="Explore" width={32} height={32} />
-        <span>Explore</span>
-      </h1>
-
-      {/* swiper */}
-      <FeaturedApps />
-
-      {/* top categories */}
-      <div>
-        <h1
-          className="flex items-center justify-start gap-4 font-semibold text-2xl leading-normal tracking-[-0.8px] text-[#1b1b1b]
-        md:px-10 px-4
-        "
-        >
-          <span>Top Categories</span>
-
-          <button
-            onClick={() => router.push("?type=store&tag=All")}
-            className="text-[#ff306e] font-semibold text-base"
-          >
-            Show all
-          </button>
+    <div className="w-full h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
+      {/* Fixed header section */}
+      <div className="flex-none px-4 md:px-10 pt-6">
+        <h1 className="flex items-center justify-start gap-4 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]">
+          <Image src={exploreIcon} alt="Explore" width={32} height={32} />
+          <span>Explore</span>
         </h1>
+      </div>
 
-        <div className="mt-4">
-          <div className="flex items-center gap-4 overflow-x-auto scrollbar-hide md:px-10 px-4 flex-wrap">
-            {MOCK_TOP_CATEGORIES.map((category, index) => (
-              <button
-                key={category.title}
-                onClick={() => {
-                  router.push(`?type=store&tag=${category.category}`);
-                }}
-                className="flex items-center md:w-full w-fit md:max-w-[150px] gap-3 md:py-2 md:px-5
-                py-1 px-2.5
-                rounded-2xl bg-white shadow-sm
-                  hover:scale-105 transition-transform duration-300 ease-in-out 
-                "
-              >
-                <Image
-                  src={category.icon}
-                  alt={category.title}
-                  width={24}
-                  height={24}
-                />
-                <span className="text-base font-semibold tracking-[-0.14px] text-[#1b1b1b]">
-                  {category.title}
-                </span>
-              </button>
-            ))}
+      {/* Featured Apps section */}
+      <div className="flex-none mt-6">
+        <FeaturedApps />
+      </div>
+
+      {/* Navigation section */}
+      <div className="flex-none w-full mt-6">
+        <div className="relative">
+          <div className="w-full overflow-x-auto scrollbar-hide">
+            <div className="flex items-center justify-center min-w-max px-6 h-12 border-b border-gray-200">
+              {NAVIGATION_ITEMS.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => handleSelectCategory(item.label)}
+                  className={`flex items-center gap-2 px-4 h-full whitespace-nowrap ${tag === item.label
+                    ? 'text-[#1B1B1B] border-b-2 border-[#1B1B1B]'
+                    : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                >
+                  <item.icon
+                    size={20}
+                    className={tag === item.label ? 'text-[#1B1B1B]' : 'text-gray-400'}
+                  />
+                  <span className="text-sm font-medium">{item.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* trending apps */}
-      <TrendingApps />
+      {/* Scrollable content section */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="pl-10 py-6">
+          <CategorizedApps category={tag ?? "All"} />
+        </div>
+      </div>
     </div>
   );
-}
+};
