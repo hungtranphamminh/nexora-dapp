@@ -74,7 +74,7 @@ const CategorizedAppsSwiper = ({ category, cards }: SwiperProps) => {
                   </div>
                 )}
                 <div className="absolute top-3 left-3 bg-[rgba(255,255,255,0.50)] font-semibold text-lg text-white backdrop-blur-[10px] rounded-xl py-3 px-4 shadow-[0px_4px_10px_0px_#FFF_inset]">
-                  {index}
+                  {index + 1}
                 </div>
 
                 <div className="w-full h-full  flex flex-col justify-end px-4 pb-4 z-30 absolute rounded-2xl pt-16 bg-gradient-to-t from-black via-black via-[20%] to-transparent">
