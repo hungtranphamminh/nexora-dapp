@@ -1,12 +1,12 @@
 import LoadingPopup from "@/components/stake/loading-popup";
 import StakeDetailPopup from "@/components/stake/stake-detail-popup";
+import StakeFailPopup from "@/components/stake/stake-fail-popup";
+import StakeSuccessPopup from "@/components/stake/stake-success-popup";
 import { PopupType, usePopupStore } from "@/store/use-popup-store";
 import { useEffect } from "react";
 import CreditsPopup from "./credit-popup";
-import PublishPopup from "./publish-popup";
-import StakeSuccessPopup from "@/components/stake/stake-success-popup";
-import StakeFailPopup from "@/components/stake/stake-fail-popup";
 import DeleteDappPopup from "./delete-dapp-popup";
+import PublishPopup from "./publish-popup";
 import UpdatePopup from "./update-popup";
 
 // Import your specific popup components here
@@ -53,7 +53,7 @@ export default function Popup() {
       {/* Overlay */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        // onClick={close}
+      // onClick={close}
       />
 
       {/* Popup Content */}
@@ -62,16 +62,14 @@ export default function Popup() {
           md:p-6
           px-4 py-6 
       animate-in fade-in zoom-in duration-200
-        ${
-          type === "stakeDetail" || "stakeLoading"
+        ${type === "stakeDetail" || "stakeLoading"
             ? "max-w-[368px] rounded-3xl"
             : ""
-        }
-        ${
-          type === "publish" || type === "updateDapp"
+          }
+        ${type === "publish" || type === "updateDapp"
             ? "max-w-[680px]"
             : "max-w-[1008px]"
-        }
+          }
         ${type === "deleteDapp" ? "max-w-[510px] h-fit" : ""}
 
         md:w-full

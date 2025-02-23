@@ -44,6 +44,13 @@ body {
   /* Firefox */
 }
 
+.gradient-blue-text {
+  background: linear-gradient(90deg, #4dd8ff 64.72%, #0684f9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* swipper css */
 /* .swiper-pagination {
   height: 40px;

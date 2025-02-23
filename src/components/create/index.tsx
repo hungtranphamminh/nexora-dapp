@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import dapp from "@/images/dapp.svg";
 import eth from "@/images/eth.svg";
-import hash from "@/images/hash.svg";
 import image from "@/images/image.svg";
 import send from "@/images/send.svg";
 import text from "@/images/text.svg";
@@ -12,7 +11,7 @@ import widgetAdd from "@/images/widget-add.svg";
 
 import UserCredits from "@/components/user-credits/";
 import messageLoading from "@/gifs/loading-message.gif";
-import appImage from "@/images/app-image.png";
+import appImage from "@/images/stake/token.svg";
 import { getStreamResponse } from "@/services/claude";
 import { createDapp, updateDappById } from "@/services/dapp";
 import { ChatMessage } from "@/types";
@@ -166,10 +165,10 @@ export default function Create() {
   return (
     <div className="relative h-full md:py-0 py-2 animate-slide-in-right">
       <div className="md:flex sticky px-4 md:px-10 space-y-4  w-full justify-between">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <Image src={widgetAdd} alt="widget-add" width={32} />
           <div className="font-inter text-2xl font-semibold text-[#1b1b1b]">
-            Create your AI Dapps
+            Create AI Dapps
           </div>
         </div>
         <UserCredits />
@@ -177,19 +176,18 @@ export default function Create() {
 
       <div
         className={`flex relative py-8 flex-col px-4 md:px-10 focus-visible:outline-0 overflow-auto ${messages.length == 0
-            ? "justify-center items-center md:h-[calc(100%-348px)]"
-            : "h-[calc(100%-248px)]"
+          ? "justify-center items-center md:h-[calc(100%-348px)]"
+          : "h-[calc(100%-248px)]"
           }`}
       >
-        <div className="flex flex-col items-center md:justify-center gap-4">
+        <div className="flex flex-col items-start md:justify-start gap-4">
           <div className="flex flex-col items-center justify-center gap-4">
-            <Image src={hash} alt="hash" width={64} />
             <div className="text-[#1b1b1b] text-[42px] font-semibold font-['Neue Haas Grotesk Display Pro']">
-              Xetra AI
+              Welcome to <span className="gradient-blue-text">Nexora AI</span><br />Describe your AI Dapp here, and we’ll bring it to life!
             </div>
           </div>
-          <div className="font-inter text-lg font-semibold text-[#1b1b1b]">
-            Describe your AI Dapp here, and we’ll bring it to life!
+          <div className="font-inter text-lg font-semibold text-[#AEAEAE]">
+            Recommend for you
           </div>
         </div>
         <div className="flex flex-col gap-8 mt-4">
@@ -203,7 +201,9 @@ export default function Create() {
                 </div>
               </div>
             ) : message.role === "assistant" && !isLoading ? (
-              <div className="inline-flex w-full items-start justify-start gap-3">
+              <div className="inline-flex items-start justify-start gap-3 bg-white w-fit p-4 rounded-2xl
+              shadow-[0px_4px_12px_-2px_rgba(16,24,40,0.02),0px_2px_4px_-2px_rgba(16,24,40,0.03)]
+              ">
                 <Image
                   className="rounded-[192px]"
                   alt="app logo"
@@ -211,7 +211,7 @@ export default function Create() {
                   width={48}
                 />
                 <div className="flex shrink grow basis-0 flex-col items-start justify-center gap-1 rounded-bl-xl rounded-br-xl rounded-tl rounded-tr-xl pt-3">
-                  <p className="self-stretch whitespace-pre-line font-inter text-base font-normal leading-normal text-[#232631]">
+                  <p className="self-stretch whitespace-pre-line font-inter text-base font-normal leading-normal text-[#0684F9]">
                     {message.content}
                   </p>
                   <div className="flex rounded-4xl items-center justify-start gap-2">
@@ -231,7 +231,8 @@ export default function Create() {
             ) : null;
           })}
           {(isLoading || streamingMessage !== "") && (
-            <div className="inline-flex w-full items-start justify-start gap-3">
+            <div className="inline-flex items-start justify-start gap-3 bg-white w-fit p-4 rounded-2xl
+              shadow-[0px_4px_12px_-2px_rgba(16,24,40,0.02),0px_2px_4px_-2px_rgba(16,24,40,0.03)]">
               <Image
                 className="rounded-[192px]"
                 alt="app logo"
@@ -272,16 +273,16 @@ export default function Create() {
                 <Button
                   key={index}
                   variant={"outline"}
-                  className="h-11 max-w-max rounded-lg border border-[#eaeaea] bg-white p-3"
+                  className="h-16 max-w-max rounded-lg border border-[#eaeaea] bg-white p-3 shadow-[0px_11px_16px_0px_rgba(0,0,0,0.06)]"
                   onClick={() => setInput(suggestion.value)}
                 >
                   <Image
                     src={suggestion.icon}
                     alt="suggestion"
-                    className="text-black"
-                    width={20}
+                    className="text-black pt-2"
+                    width={48}
                   />
-                  <p className="font-inter text-xs font-medium leading-none text-[#1b1b1b]">
+                  <p className="font-inter text-xs truncate font-semibold leading-none text-[#1b1b1b]">
                     {suggestion.value}
                   </p>
                 </Button>
@@ -290,24 +291,15 @@ export default function Create() {
           )}
         </div>
         <div
-          className="w-[calc(100%-32px)] md:w-[calc(100%-80px)] h-[160px] rounded-3xl p-0.5"
-          style={{
-            background: "linear-gradient(to right, #6767FF, #F06DFF)",
-          }}
+          className="w-[calc(100%-32px)] md:w-[calc(100%-80px)] shadow-[0px_11px_16px_0px_rgba(0,0,0,0.06)] h-[160px] rounded-3xl p-0.5"
         >
           <div className="relative rounded-[22px] bg-white p-0">
             <Textarea
               onKeyDown={handleKeyDown}
-              placeholder="Describe your AI idea here, and let’s make it real with Xetra-powered GPT!"
-              className="relative inline-flex min-h-[149px] resize-none font-inter appearance-none items-start justify-start gap-4 border-none bg-transparent md:p-6 p-4 md:pl-20 pl-14 font-inter text-base font-normal leading-normal placeholder-[#aeaeae]"
+              placeholder="Describe your AI idea here, and let’s make it real with Nexora-powered GPT!"
+              className="relative inline-flex min-h-[149px] resize-none font-inter appearance-none items-start justify-start gap-4 border-none bg-transparent md:p-6 p-4 font-inter text-base font-normal leading-normal placeholder-[#aeaeae]"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-            />
-            <Image
-              src={hash}
-              alt="hash"
-              width={40}
-              className="absolute md:left-6 md:top-6 top-4 left-4 md:w-10 md:h-10 w-6 h-6"
             />
             <CustomFeature>
               <Button
@@ -323,14 +315,14 @@ export default function Create() {
                 >
                   <path
                     d="M5 10H15"
-                    stroke="#FF306E"
+                    stroke="#0684F9"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M10 15V5"
-                    stroke="#FF306E"
+                    stroke="#0684F9"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -341,7 +333,7 @@ export default function Create() {
             </CustomFeature>
             <Button
               size={"icon"}
-              className="absolute bottom-4 right-4 rounded-full hover:cursor-pointer"
+              className="absolute bottom-4 right-4 rounded-xl shadow-[0px_4px_16px_0px_rgba(0,0,0,0.25)] hover:cursor-pointer"
               disabled={!address}
               onClick={handleSend}
             >

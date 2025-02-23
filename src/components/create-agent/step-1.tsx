@@ -52,7 +52,7 @@ const Step1 = () => {
     <div className="flex flex-col gap-10">
       {/* step title */}
       <div className="h-[162px] flex-col justify-start items-start gap-6 inline-flex">
-        <div className="w-12 h-12 px-4 py-3 bg-[#7d52f4] rounded-3xl justify-center items-center gap-2.5 inline-flex">
+        <div className="w-12 h-12 px-4 py-3 bg-[#0684F9] rounded-lg justify-center items-center gap-2.5 inline-flex">
           <div className="w-6 h-6 relative">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -136,14 +136,14 @@ const Step1 = () => {
           >
             <path
               d="M11.0452 11.9991L15.5002 16.4541L14.2276 17.7267L8.5 11.9991L14.2276 6.27148L15.5002 7.54408L11.0452 11.9991Z"
-              fill="#FF306E"
+              fill="#0684F9"
             />
           </svg>
-          <div className="text-[#ff306e] text-lg font-semibold  tracking-tight">
+          <div className="text-[#0684F9] text-lg font-semibold  tracking-tight">
             Back
           </div>
         </div>
-        <Button className="grow h-full shrink basis-0 self-stretch px-6 py-3 bg-[#1b1b1b] rounded-[999px] justify-center items-center gap-2 flex hover:cursor-pointer">
+        <Button className="grow h-full shrink basis-0 self-stretch px-6 py-3 bg-[#1b1b1b] rounded-xl justify-center items-center gap-2 flex hover:cursor-pointer">
           <div className="text-white text-base font-semibold  leading-normal">
             Next
           </div>

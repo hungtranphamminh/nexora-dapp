@@ -8,31 +8,31 @@ const features = [
     value: "x-access",
     icon: "🐦",
     name: "X Access",
-    description: "🔥 Burn 1 $XETRA",
+    description: "🔥 Burn 1 $NEXORA",
   },
   {
     value: "discord-access",
     icon: "👾",
     name: "Discord Access",
-    description: "🔥 Burn 1 $XETRA",
+    description: "🔥 Burn 1 $NEXORA",
   },
   {
     value: "twitter-access",
     icon: "💬",
     name: "Twitter Access",
-    description: "🔥 Burn 1 $XETRA",
+    description: "🔥 Burn 1 $NEXORA",
   },
   {
     value: "telegram-access",
     icon: "📱",
     name: "Telegram Access",
-    description: "🔥 Burn 1 $XETRA",
+    description: "🔥 Burn 1 $NEXORA",
   },
   {
     value: "twitter-access-2",
     icon: "⚡",
     name: "Twitter Access",
-    description: "🔥 Burn 1 $XETRA",
+    description: "🔥 Burn 1 $NEXORA",
   },
 ];
 export default function FormFeatures() {
@@ -135,7 +135,7 @@ export default function FormFeatures() {
                     variant="outline"
                     type="button"
                     className={cn(
-                      "px-4 py-2 rounded-[999px] border border-[#ff306e] justify-center items-center gap-2 inline-flex overflow-hidden text-center text-[#ff306e] text-xs font-medium font-inter leading-none hover:text-[#ff306e]"
+                      "px-4 py-2 rounded-[999px] border border-[#0684F9] justify-center items-center gap-2 inline-flex overflow-hidden text-center text-[#0684F9] text-xs font-medium font-inter leading-none hover:text-[#ff306e]"
                     )}
                     onClick={() => {
                       if (field.value.includes(feature.value)) {

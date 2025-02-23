@@ -1,5 +1,5 @@
-import icon from "@/images/my-agents/agent.svg";
-import myAppsIcon from "@/images/my-apps/my-apps.svg";
+import { default as myAppsIcon } from "@/images/my-apps/my-apps.svg";
+import { default as icon } from "@/images/stake/token.svg";
 import { getAgentById } from "@/services/agent";
 import { shortAddress } from "@/utils/address";
 import Image from "next/image";
@@ -97,12 +97,12 @@ export const ViewAgent = () => {
         <div className="md:flex justify-between md:px-10 px-4">
           {/* header */}
           <h1
-            className="flex items-center justify-start gap-4 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
+            className="flex items-center justify-start gap-2 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
          h-16
       "
           >
-            <Image src={myAppsIcon} alt="Explore" width={32} height={32} />
-            <span>View Agent</span>
+            <Image src={myAppsIcon} alt="Explore" width={60} height={60} />
+            <span className="pb-2">View Agent</span>
           </h1>
 
           {/* user credits */}
@@ -115,7 +115,7 @@ export const ViewAgent = () => {
               <Image src={icon} alt={name} width={48} height={48} />
               <div className="flex-col justify-start items-start gap-2 flex">
                 <div className="text-[#1b1b1b] text-5xl font-semibold font-inter">
-                  {agent?.character.name}
+                  {agent?.character?.name}
                 </div>
                 <div className="flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -131,7 +131,7 @@ export const ViewAgent = () => {
                   </svg>
                   <span className="text-base text-[#1B1B1B] font-medium">{formatDate(agent?.created_at ?? '')}</span>
                 </div>
-                <p className="text-[#666666] text-base">Create by <span className="text-[#FF306E] font-semibold">{shortAddress(agent?.creator ?? "0x0000000000")}</span></p>
+                <p className="text-[#666666] text-base">Create by <span className="text-[#0684F9] font-semibold">{shortAddress(agent?.creator ?? "0x0000000000")}</span></p>
                 <div className="border border-[#1FC16B] w-fit px-4 py-1 rounded-full bg-[#E0FAEC] flex gap-1 items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M10.3606 11.0269C10.2295 11.0264 10.1014 10.9874 9.99239 10.9146C9.88337 10.8417 9.79824 10.7384 9.74765 10.6174C9.69706 10.4965 9.68326 10.3633 9.70797 10.2345C9.73269 10.1058 9.79482 9.98715 9.8866 9.89352C10.3866 9.39105 10.6673 8.71104 10.6673 8.00218C10.6673 7.29333 10.3866 6.61332 9.8866 6.11085C9.76568 5.98447 9.69927 5.81562 9.7017 5.64073C9.70412 5.46583 9.77519 5.29889 9.89957 5.17591C10.0239 5.05293 10.1917 4.98376 10.3666 4.98331C10.5415 4.98286 10.7096 5.05118 10.8346 5.17352C11.5815 5.92549 12.0006 6.94233 12.0006 8.00218C12.0006 9.06204 11.5815 10.0789 10.8346 10.8309C10.7724 10.8932 10.6986 10.9426 10.6172 10.9763C10.5358 11.0099 10.4486 11.0271 10.3606 11.0269ZM6.10926 10.8342C6.23495 10.7099 6.30613 10.5407 6.30713 10.364C6.30813 10.1872 6.23887 10.0172 6.1146 9.89152C5.61459 9.38905 5.3339 8.70904 5.3339 8.00019C5.3339 7.29133 5.61459 6.61132 6.1146 6.10885C6.17782 6.04697 6.2281 5.97313 6.2625 5.89162C6.2969 5.81011 6.31474 5.72257 6.31496 5.6341C6.31519 5.54563 6.29781 5.458 6.26382 5.37632C6.22984 5.29464 6.17994 5.22053 6.11703 5.15833C6.05412 5.09613 5.97946 5.04707 5.89739 5.01401C5.81533 4.98096 5.72751 4.96457 5.63905 4.96579C5.55059 4.96702 5.46326 4.98584 5.38214 5.02116C5.30103 5.05648 5.22776 5.10759 5.1666 5.17152C4.41972 5.92349 4.00055 6.94033 4.00055 8.00019C4.00055 9.06004 4.41972 10.0769 5.1666 10.8289C5.29091 10.9545 5.46005 11.0257 5.63683 11.0267C5.8136 11.0277 5.98354 10.9585 6.10926 10.8342ZM12.9553 12.4475C14.0572 11.2283 14.6672 9.64352 14.6672 8.00019C14.6672 6.35685 14.0572 4.77203 12.9553 3.55285C12.8366 3.42175 12.6708 3.34314 12.4942 3.33433C12.3176 3.32551 12.1447 3.38721 12.0136 3.50585C11.8825 3.62449 11.8039 3.79035 11.7951 3.96695C11.7863 4.14355 11.848 4.31641 11.9666 4.44752C12.8466 5.42153 13.3338 6.6875 13.3338 8.00019C13.3338 9.31287 12.8466 10.5788 11.9666 11.5529C11.848 11.684 11.7863 11.8568 11.7951 12.0334C11.8039 12.21 11.8825 12.3759 12.0136 12.4945C12.1447 12.6132 12.3176 12.6749 12.4942 12.666C12.6708 12.6572 12.8366 12.5786 12.9553 12.4475ZM3.98726 12.4942C4.11832 12.3756 4.19693 12.2098 4.2058 12.0333C4.21468 11.8568 4.1531 11.684 4.0346 11.5529C3.15457 10.5788 2.66737 9.31287 2.66737 8.00019C2.66737 6.6875 3.15457 5.42153 4.0346 4.44752C4.09334 4.3826 4.13872 4.30675 4.16816 4.22429C4.19759 4.14184 4.21049 4.05439 4.20612 3.96695C4.20176 3.87951 4.18021 3.79378 4.14272 3.71467C4.10522 3.63555 4.05251 3.5646 3.9876 3.50585C3.92268 3.44711 3.84683 3.40172 3.76437 3.37229C3.68192 3.34286 3.59447 3.32996 3.50703 3.33433C3.33043 3.34314 3.16457 3.42175 3.04593 3.55285C1.94404 4.77203 1.33398 6.35685 1.33398 8.00019C1.33398 9.64352 1.94404 11.2283 3.04593 12.4475C3.1646 12.5785 3.33042 12.657 3.50694 12.6657C3.68345 12.6745 3.85622 12.6128 3.98726 12.4942ZM8.0006 7.00018C7.80282 7.00018 7.60948 7.05883 7.44503 7.16872C7.28058 7.2786 7.15241 7.43478 7.07672 7.6175C7.00103 7.80023 6.98123 8.00129 7.01981 8.19528C7.0584 8.38926 7.15364 8.56744 7.29349 8.70729C7.43334 8.84714 7.61153 8.94238 7.80551 8.98097C7.99949 9.01956 8.20055 8.99975 8.38328 8.92406C8.56601 8.84838 8.72219 8.7202 8.83207 8.55575C8.94195 8.39131 9.0006 8.19797 9.0006 8.00019C9.0006 7.73497 8.89524 7.48061 8.7077 7.29308C8.52017 7.10554 8.26581 7.00018 8.0006 7.00018Z" fill="#1FC16B" />
@@ -460,7 +460,7 @@ export const ViewAgent = () => {
             <button
               type="button"
               onClick={() => router.push("?type=my-agents")}
-              className="text-white text-base font-semibold bg-[#1B1B1B] w-full rounded-full py-3 px-6 hover:scale-105 transition-all duration-300 ease-in-out"
+              className="text-white text-base font-semibold bg-[#1B1B1B] w-full rounded-2xl py-3 px-6 hover:scale-105 transition-all duration-300 ease-in-out"
             >
               Back to My Agent
             </button>

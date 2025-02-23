@@ -54,7 +54,7 @@ export default function DAppCard({ app, owner }: DAppsCardProps) {
   };
 
   return (
-    <div className="px-4 py-6 rounded-3xl bg-[#FFF] md:max-w-[352px] w-full relative">
+    <div className="px-4 py-6 rounded-3xl bg-[#FFF] md:max-w-[352px] w-full relative  transition-all cursor-pointer hover:shadow-[0px_24px_48px_-12px_rgba(16,24,40,0.18)]">
       {/* more actions */}
       <div className="absolute top-4 right-4">
         <div className="relative">

@@ -1,9 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import React, { Context } from "react";
-import { useState } from "react";
-import { CreateAgentProvider } from "./config";
 import { useMultiStepForm } from "@/hooks/multi-step-form";
+import React, { Context } from "react";
 // import { UseMultiStepFormTypeOptions } from "@/types";
 import { UseMultiStepFormTypeOptions } from "@/types/multi-step-form";
 
@@ -29,13 +27,12 @@ function NavButton<T extends UseMultiStepFormTypeOptions<any>>({
       role="tab"
       variant={"ghost"}
       className={`flex size-10 items-center justify-center rounded-full p-[3.20px]  gap-[3.20px] text-sm font-semibold  leading-tight
-                     ${
-                       index <= currentStep
-                         ? index == currentStep
-                           ? "bg-[#ff306e]/10 text-[#ff306e] hover:bg-[#ff306e]/20 hover:text-[#ff306e] "
-                           : "bg-[#1fc16b] hover:bg-[#1fc16b]/80 "
-                         : "border-2 border-[#aeaeae] text-[#aeaeae] bg-none hover:bg-[#aeaeae]/10 hover:text-[#aeaeae]"
-                     }`}
+                     ${index <= currentStep
+          ? index == currentStep
+            ? "bg-[linear-gradient(0deg,#D9EAFF_0%,#FFF_100%)] text-[#000] hover:bg-[#ff306e]/20 hover:text-[#0684F9] "
+            : "bg-[#1fc16b] hover:bg-[#1fc16b]/80 "
+          : "border-2 border-[#aeaeae] text-[#aeaeae] bg-none hover:bg-[#aeaeae]/10 hover:text-[#aeaeae]"
+        }`}
       {...props}
     >
       {index < currentStep ? (
@@ -77,13 +74,12 @@ export default function Nav<T extends UseMultiStepFormTypeOptions<any>>({
             <li className="flex flex-col items-center gap-2 flex-shrink-0">
               <span
                 className={`text-sm font-semibold
-                 ${
-                   index <= currentStep
-                     ? index == currentStep
-                       ? " text-[#ff306e]"
-                       : "text-black"
-                     : " text-[#aeaeae]"
-                 } `}
+                 ${index <= currentStep
+                    ? index == currentStep
+                      ? " text-[#0684F9]"
+                      : "text-black"
+                    : " text-[#aeaeae]"
+                  } `}
               >
                 {step}
               </span>
@@ -91,13 +87,12 @@ export default function Nav<T extends UseMultiStepFormTypeOptions<any>>({
           </div>
           {index < array.length - 1 && (
             <Separator
-              className={`flex-1 relative top-[18px] md:max-w-full max-w-[80px] h-1 ${
-                index < currentStep
-                  ? index == currentStep - 1
-                    ? "bg-[#ff306e]"
-                    : "bg-[#1fc16b]"
-                  : "bg-[#d8d8d8]"
-              }`}
+              className={`flex-1 relative top-[18px] md:max-w-full max-w-[80px] h-1 ${index < currentStep
+                ? index == currentStep - 1
+                  ? "bg-[#0684F9]"
+                  : "bg-[#1fc16b]"
+                : "bg-[#d8d8d8]"
+                }`}
             />
           )}
         </React.Fragment>

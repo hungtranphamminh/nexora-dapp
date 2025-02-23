@@ -19,7 +19,7 @@ const HeadComponent = ({ icon, title }: IHead) => {
               className="hover:cursor-pointer"
         onClick={() => router.push("?type=store")}
           />
-        <Image src={icon} alt='solana' width={32} height={32}/>
+        {/* <Image src={icon} alt='solana' width={32} height={32}/> */}
         <span className='text-[#1B1B1B] md:text-2xl text-sm font-semibold'>{title}</span>
     </main>
   )

@@ -1,4 +1,4 @@
-import agent from "@/images/my-agents/agent.svg";
+import agent from "@/images/publish/default-logo.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AgentData } from "./index";
@@ -32,8 +32,8 @@ const AgentCard = ({
   const router = useRouter();
 
   return (
-    <div className="py-6 px-4 rounded-2xl bg-[#FFF] flex flex-col gap-6 max-w-[352px] w-full">
-      <Image src={agent} alt="Agent" />
+    <div className="py-6 px-4 rounded-xl bg-[#FFF] flex flex-col gap-6 max-w-[352px] w-full transition-all cursor-pointer hover:shadow-[0px_24px_48px_-12px_rgba(16,24,40,0.18)]">
+      <Image src={agent} alt="Agent" className="size-28" />
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl text-[#1B1B1B] font-semibold">
           {agentData.character.name}
@@ -88,7 +88,7 @@ const AgentCard = ({
         onClick={() => {
           router.push(`?type=view-agent&id=${agentData.id}`);
         }}
-        className="border mb-4 border-[rgba(255,48,110,0.50)] rounded-full w-full py-[6px] flex items-center justify-center gap-2  hover:scale-105 transition-all duration-300 ease-in-out"
+        className="border mb-4 border-[#0684F9] rounded-xl w-full py-[6px] flex items-center justify-center gap-2  hover:scale-105 transition-all duration-300 ease-in-out"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -99,16 +99,16 @@ const AgentCard = ({
         >
           <path
             d="M6.5 10L10.5 6M10.5 6H7.5M10.5 6V9"
-            stroke="#FF306E"
+            stroke="#0684F9"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             d="M1.83301 8.00001C1.83301 4.85731 1.83301 3.28597 2.80932 2.30965C3.78563 1.33334 5.35698 1.33334 8.49967 1.33334C11.6424 1.33334 13.2137 1.33334 14.19 2.30965C15.1663 3.28597 15.1663 4.85731 15.1663 8.00001C15.1663 11.1427 15.1663 12.7141 14.19 13.6904C13.2137 14.6667 11.6424 14.6667 8.49967 14.6667C5.35698 14.6667 3.78563 14.6667 2.80932 13.6904C1.83301 12.7141 1.83301 11.1427 1.83301 8.00001Z"
-            stroke="#FF306E"
+            stroke="#0684F9"
           />
         </svg>
-        <span className="text-sm font-semibold text-[#FF306E]">View Agent</span>
+        <span className="text-sm font-semibold text-[#0684F9]">View Agent</span>
       </button>
     </div>
   );

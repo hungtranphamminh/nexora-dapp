@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 import { usePopupStore } from '@/store/use-popup-store';
 import { useStakeStore } from '@/store/use-stake-store';
 import Image from 'next/image';
-import { useEffect } from 'react';
 import LoadingPopup from './loading-popup';
 const StakeDetailPopup = () => {
   const { amount, setField, isLoading: isModalLoading } = useStakeStore();
@@ -71,10 +70,10 @@ const StakeDetailPopup = () => {
             stake(amount);
           }
         }
-        className={cn("rounded-2xl py-4 bg-[linear-gradient(91deg,#FACC69_-0.26%,#FF8965_100.36%)] shadow-[0px_7px_10px_0px_rgba(255,48,110,0.10),1px 1px_8px_0px_rgba(253,255,236,0.49)_inset]", {
+        className={cn("rounded-2xl py-4 hover:opacity-70 transition-all bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)] shadow-[0px_7px_10px_0px_rgba(255,48,110,0.10),1px 1px_8px_0px_rgba(253,255,236,0.49)_inset]", {
           'opacity-50': isLoading,
         })}>
-        <span className="text-[#1B1B1B] text-base font-semibold">Confirm</span>
+        <span className="text-white text-base font-semibold">Confirm</span>
       </button>
     </div>
   )

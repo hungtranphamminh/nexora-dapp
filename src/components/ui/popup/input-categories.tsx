@@ -59,13 +59,13 @@ const CategoriesInput: React.FC<CategoriesInputProps> = ({
           {categories.map((category, index) => (
             <div
               key={index}
-              className="flex items-center gap-1 px-3 py-1 bg-pink-100 rounded-full"
+              className="flex items-center gap-1 px-2 py-1 bg-[rgba(6,132,249,0.16)] rounded-lg"
             >
               <span className="text-sm">{category}</span>
               <button
                 type="button"
                 onClick={() => removeCategory(index)}
-                className="ml-1 text-gray-500 hover:text-gray-700"
+                className="ml-1 text-[#0684F9] hover:text-gray-700"
               >
                 ×
               </button>

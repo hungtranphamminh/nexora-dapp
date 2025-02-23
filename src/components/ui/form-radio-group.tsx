@@ -44,7 +44,7 @@ const FormRadioGroup: React.FC<Props> = ({
                   className={cn(
                     "p-4  rounded-xl border  justify-start items-start gap-1 inline-flex hover:cursor-pointer",
                     field.value === option.value &&
-                      "border-[#ff306e] bg-[#ff306e]/5"
+                      "border-[#0684F9] bg-[#0684F9]/5"
                   )}
                   onClick={() => {
                     if (option.value === "eliza") {
@@ -60,7 +60,7 @@ const FormRadioGroup: React.FC<Props> = ({
                 >
                   <div className="grow shrink basis-0  justify-start items-start gap-4 flex">
                     {option.icon && (
-                      <div className="w-9 h-9 p-2.5 bg-[#ff306e]/10 rounded-[999px] border border-[#ff306e]/5 justify-center items-center flex">
+                      <div className="w-9 h-9 p-2.5 bg-[#0684F9] rounded-[999px] border border-[#0684F9]/5 justify-center items-center flex">
                         <Image src={option.icon} alt={option.title} />
                       </div>
                     )}
@@ -77,7 +77,7 @@ const FormRadioGroup: React.FC<Props> = ({
                     className={cn(
                       "w-6 h-6 p-[4.50px] relative bg-white/5 rounded-xl border-2 border-[#d8d8d8]  justify-center items-center inline-flex overflow-hidden",
                       field.value === option.value &&
-                        "bg-[#ff306e] border-[#ff306e]"
+                        "bg-[#0684F9] border-[#0684F9]"
                     )}
                   >
                     <svg

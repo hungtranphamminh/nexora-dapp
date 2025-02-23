@@ -150,7 +150,7 @@ export default function PublishPopup() {
         onKeyDown={handleKeyDown}
       >
         {/* Image Upload */}
-        <div className="flex items-center justify-start gap-5 md:flex-row flex-col">
+        <div className="flex items-start justify-start gap-5 md:flex-row flex-col">
           <div className="flex items-center justify-center w-[120px] h-[120px] rounded-full shrink-0">
             {imgUrl ? (
               <img

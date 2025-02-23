@@ -17,7 +17,7 @@ const StakeFailPopup = () => {
       <div className="flex flex-col gap-4 w-full">
         <button
           onClick={close}
-          className='py-3 bg-[#EAEAEA] rounded-full hover:bg-[#E02861] text-[#1B1B1B] text-sm font-medium transition-colors w-full'>
+          className='py-3 bg-[#EAEAEA] rounded-full hover:bg-[#0684F9] hover:text-white text-[#1B1B1B] text-sm font-medium transition-colors w-full'>
           <span>Close</span>
         </button>
       </div>

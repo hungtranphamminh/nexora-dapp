@@ -186,7 +186,7 @@ export default function UpdatePopup(): JSX.Element {
         onKeyDown={handleKeyDown}
       >
         {/* Image Upload */}
-        <div className="flex items-center justify-start gap-5 md:flex-row flex-col">
+        <div className="flex items-start justify-start gap-5 md:flex-row flex-col">
           <div className="flex items-center justify-center w-[120px] h-[120px] rounded-full shrink-0">
             {imgUrl ? (
               imgUrl.startsWith("blob") ? (
@@ -304,11 +304,11 @@ export default function UpdatePopup(): JSX.Element {
           <button
             type="submit"
             disabled={!isValid}
-            className={`px-6 py-3 text-white rounded-full text-[16px] leading-6 tracking-[-0.16px] transition-colors duration-200 ease-in-out
+            className={`px-6 py-3 text-white rounded-xl text-[16px] leading-6 tracking-[-0.16px] transition-colors duration-200 ease-in-out
               ${
                 isValid
                   ? "bg-[#1B1B1B] hover:bg-[#000000]"
-                  : "bg-[#D8D8D8] cursor-not-allowed"
+              : "bg-[rgba(6,132,249,0.16)] cursor-not-allowed"
               }`}
           >
             Publish

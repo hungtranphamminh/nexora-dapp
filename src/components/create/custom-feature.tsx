@@ -113,7 +113,7 @@ export function CustomFeature({ children }: CustomFeatureProps) {
               className={`h-12 px-4 py-3  rounded-full border  justify-start items-center gap-2 inline-flex hover:cursor-pointer
                 ${
                   feature.value
-                    ? "bg-[#ff306e]/10 border-[#ff306e] text-[#ff306e] hover:bg-[#ff306e]/20 hover:text-[#ff306e]"
+                ? "bg-[#0684F91A]/10 border-[#0684F9] text-[#0684F9] hover:bg-[#0684F91A]/20 hover:text-[#0684F9]"
                     : "bg-white border-[#eaeaea]"
                 }`}
               onClick={() => toggleFeature(index)}
@@ -125,7 +125,7 @@ export function CustomFeature({ children }: CustomFeatureProps) {
           ))}
         </div>
         <DialogFooter className="sm:justify-end">
-          <Button type="button" className="rounded-full">
+          <Button type="button" className="rounded-full bg-[#0684F9]">
             Save change
           </Button>
         </DialogFooter>
