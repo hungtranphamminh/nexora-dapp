@@ -159,10 +159,10 @@ export default function MyDApps() {
             <button
               onClick={() => router.push("?type=create")}
               className="hover:scale-105 transition-all duration-300 ease-in-out
-          rounded-full p-1 bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)] bg-opacity-20"
+          rounded-lg p-1 bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)] bg-opacity-20 shadow-[0px_6px_16px_0px_rgba(6,132,249,0.40),0px_0.75px_0px_0px_rgba(255,255,255,0.20)_inset]"
             >
               <div
-                className="flex items-center justify-center gap-2 px-10 py-3 rounded-full bg-primary-black
+                className="flex items-center justify-center gap-2 px-10 py-3 rounded-full
             text-white
           "
               >
