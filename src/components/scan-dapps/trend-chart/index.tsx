@@ -9,7 +9,6 @@ import {
   Title,
   Tooltip,
 } from "chart.js";
-import { color } from "framer-motion";
 import { Line } from "react-chartjs-2";
 
 ChartJS.register(
