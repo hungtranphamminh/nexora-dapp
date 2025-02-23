@@ -98,11 +98,6 @@ const SongMakerApp = () => {
             <HeadComponent icon={song} title='Song Maker' />
             <section className='px-4 lg:px-0'>
                 <div className='bg-[#fff] w-full lg:w-[660px] relative h-[500px] overflow-y-scroll mx-auto border border-[#D8D8D8] rounded-2xl lg:mt-10 p-5'>
-                    <button className={`rounded-[999px] w-[100px] ml-auto block bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)] p-[3px]`}>
-                        <div className={`w-full rounded-full py-1 flex justify-center items-center bg-[#1B1B1B] text-white`}>
-                            v3.5
-                        </div>
-                    </button>
                     <form className='my-10'>
                         <span className='mb-4 inline-block text-sm font-semibold'>Song Description</span>
                         <div

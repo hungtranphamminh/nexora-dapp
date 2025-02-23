@@ -75,7 +75,7 @@ const CustomSlider = ({
           setIsDragging(true);
         }}
       >
-        <div className="w-4 h-4 bg-[#FF306E] rounded-full" />
+        <div className="w-4 h-4 bg-[#0684F9] rounded-full" />
       </div>
     </div>
   );
