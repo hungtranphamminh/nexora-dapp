@@ -44,9 +44,9 @@ const TradingTable = ({ data }: ITradingTable) => {
   return (
     <main className='px-4 lg:mx-10 '>
       <main className='border border-[#D8D8D8] rounded-2xl h-[800px] lg:h-full w-full overflow-y-auto'>
-        <section className='h-[56px] bg-[#F5F5F7] flex items-center justify-between overflow-x-auto w-[1256px] lg:w-full'>
+        <section className='h-[56px] bg-[#0684F9] flex items-center justify-between overflow-x-auto w-[1256px] lg:w-full'>
           {tableHeaders.map((item, index) => {
-            return <div key={index} className={`${generateWithCell(item.id)} pr-3 text-center text-sm`}>
+            return <div key={index} className={`${generateWithCell(item.id)} pr-3 text-center text-[#FFFFFF] text-sm`}>
               {item.label}
             </div>
           })}
