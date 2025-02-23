@@ -31,7 +31,7 @@ interface Conversation {
 
 export default function AiChatComponent() {
   const baseURL =
-    process.env.NEXT_PUBLIC_ASSITANT_URL || "http://localhost:3007/";
+    process.env.NEXT_PUBLIC_ASSITANT_URL || "http://localhost:3007";
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -117,7 +117,7 @@ export default function AiChatComponent() {
   const fetchConversations = async () => {
     if (!address) return;
     try {
-      const response = await fetch(`${baseURL}ai/conversations/${address}`);
+      const response = await fetch(`${baseURL}/ai/conversations/${address}`);
       const data = await response.json();
       setConversations(data);
 
@@ -129,7 +129,7 @@ export default function AiChatComponent() {
 
   const fetchMessages = async (conversationId: string) => {
     try {
-      const response = await fetch(`${baseURL}ai/messages/${conversationId}`);
+      const response = await fetch(`${baseURL}/ai/messages/${conversationId}`);
       const data = await response.json();
       setMessages(data);
     } catch (error) {
@@ -141,7 +141,7 @@ export default function AiChatComponent() {
     if (!address) return;
     try {
       setIsCreatingNewChat(true);
-      const response = await fetch(`${baseURL}ai/conversation`, {
+      const response = await fetch(`${baseURL}/ai/conversation`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: address }),
@@ -166,7 +166,7 @@ export default function AiChatComponent() {
 
   const handleClearConversation = async (conversationId: string) => {
     try {
-      await fetch(`${baseURL}ai/clear/${conversationId}`, {
+      await fetch(`${baseURL}/ai/clear/${conversationId}`, {
         method: "POST",
       });
       setMessages([]);
@@ -211,7 +211,7 @@ export default function AiChatComponent() {
     });
 
     try {
-      const url = new URL(`${baseURL}ai/chat`);
+      const url = new URL(`${baseURL}/ai/chat`);
       url.searchParams.append("message", messageTrimmed);
       url.searchParams.append("conversationId", currentConversation);
 
