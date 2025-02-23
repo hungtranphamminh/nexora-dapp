@@ -5,6 +5,6 @@ export const menus = [
   { title: "Create", hash: "create" },
   { title: "Create Agent", hash: "create-agent" },
   { title: "My AI Agent", hash: "my-agents" },
-  { title: "Stake", hash: "stake" },
+  // { title: "Stake", hash: "stake" },
   { title: "Earn", hash: "earn" },
 ];

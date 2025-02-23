@@ -26,13 +26,13 @@ import { headers } from "next/headers";
 
 export const metadata: Metadata = {
   // metadataBase: new URL("https://dashboard.cellprotocol.science/"),
-  title: "No Code. No Boundaries.Infinite Creativity.",
+  title: "No Code. No Restrictions. Limitless Imagination.",
   description:
-    "Turn your AI dreams into reality with Nexora AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain.",
+    "Nexora AI: Where your AI visions meet reality - zero code, zero boundaries, just infinite possibilities on a censorship-resistant blockchain.",
   openGraph: {
-    title: "No Code. No Boundaries.Infinite Creativity.",
+    title: "No Code. No Restrictions. Limitless Imagination.",
     description:
-      "Turn your AI dreams into reality with Nexora AI - no coding, no limits, just unstoppable innovation on a censorship-resistant blockchain.",
+      "Nexora AI: Where your AI visions meet reality - zero code, zero boundaries, just infinite possibilities on a censorship-resistant blockchain.",
     // url: new URL("https://dashboard.cellprotocol.science/")
   },
 };

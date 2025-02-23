@@ -104,7 +104,7 @@ export default function DAppCard({ app, owner }: DAppsCardProps) {
         {app.status === "review" && <ReviewButton open={open} />}
         {app.status === "published" && <PublishedButton open={open} />}
         {app.status === "draft" && <DraftButton open={open} />}
-        <div className="mt-4 text-2xl leading-6 font-semibold tracking-[-0.16px] text-[#1B1B1B] line-clamp-2">
+        <div className="mt-4 text-xl leading-6 font-semibold tracking-[-0.16px] text-[#1B1B1B] line-clamp-1">
           {app.title ?? "No title"}
         </div>
         <div className="flex items-center gap-2 overflow-auto">
@@ -119,7 +119,7 @@ export default function DAppCard({ app, owner }: DAppsCardProps) {
         </div>
 
         <div
-          className="md:w-[228px]
+          className="md:w-[228px] lg:w-full
         line-clamp-3
       mt-1.5 text-[#666666] text-xs tracking-[-0.2px]"
         >

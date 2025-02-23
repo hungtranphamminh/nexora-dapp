@@ -21,12 +21,12 @@ export default function MobileHeader({
           />
         </button>
 
-        <div className="flex items-center gap-3">
+        {/* <div className="flex items-center gap-3">
           <Image src={logoIcon} alt="icon logo" width={32} height={32} />
           <div className="text-[24px] leading-normal font-semibold text-white font-neueHass">
             Nexora AI
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* right wallet button */}

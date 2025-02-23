@@ -180,7 +180,7 @@ export default function Create() {
           : "h-[calc(100%-248px)]"
           }`}
       >
-        <div className="flex flex-col items-start md:justify-start gap-4">
+        <div className="flex flex-col items-start md:justify-start gap-4 w-full">
           <div className="flex flex-col items-center justify-center gap-4">
             <div className="text-[#1b1b1b] text-[42px] font-semibold font-['Neue Haas Grotesk Display Pro']">
               Welcome to <span className="gradient-blue-text">Nexora AI</span><br />Describe your AI Dapp here, and we’ll bring it to life!
