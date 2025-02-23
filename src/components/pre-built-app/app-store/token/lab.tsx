@@ -153,7 +153,7 @@ const AlchemyLab = () => {
           </div>
 
           <div className={styles.card}>
-            <h2 className="text-xl mb-4">Xetra AI Status</h2>
+            <h2 className="text-xl mb-4">Nexora AI Status</h2>
             <div className="space-y-2">
               <div>
                 <span>Mana: {mana}/100</span>

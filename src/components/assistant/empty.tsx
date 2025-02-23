@@ -1,13 +1,12 @@
-// components/empty-chat.tsx
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import appImage from "@/images/app-image.png";
 
 interface EmptyChatProps {
   onStartNewChat: () => void;
 }
 
-export function EmptyChat({ onStartNewChat }: EmptyChatProps) {
+export default function EmptyChat({
+  onStartNewChat,
+}: Readonly<EmptyChatProps>) {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-4">
       <div className="max-w-md space-y-4">
@@ -19,7 +18,11 @@ export function EmptyChat({ onStartNewChat }: EmptyChatProps) {
         </p>
         <Button
           onClick={onStartNewChat}
-          className="bg-[linear-gradient(96deg,#FFDBAD_9.5%,#FF306E_98.71%)]"
+          className="bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)]"
+          style={{
+            boxShadow:
+              "0px 7px 10px 0px rgba(255, 48, 110, 0.10), 1px 1px 8px 0px rgba(253, 255, 236, 0.49) inset",
+          }}
         >
           Start New Chat
         </Button>

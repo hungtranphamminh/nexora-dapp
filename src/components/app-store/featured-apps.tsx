@@ -21,7 +21,7 @@ export default function FeaturedApps() {
       description: "Track and analyze Solana wallets with advanced accuracy.",
       icon: firstIcon.src,
       cover: cover1Icon.src,
-      link: "?type=solana-scan"
+      link: "?type=solana-scan&og=store",
     },
     {
       title: "Ethereum Alpha Wallets For Maestro and Banana Gun",
@@ -29,15 +29,15 @@ export default function FeaturedApps() {
         "Detailed Ethereum wallet insights, optimised for advanced tools.",
       icon: secondIcon.src,
       cover: cover2Icon.src,
-      link: "?type=evm-scan"
+      link: "?type=evm-scan&og=store",
     },
     {
       title: "Song Maker",
       description:
-        "Turn your ideas, themes, or keywords into your personal song in minutes. Share your creativity, and let Xetra AI help craft lyrics that speak to you, and bring your unique melody to life.",
+        "Turn your ideas, themes, or keywords into your personal song in minutes. Share your creativity, and let Nexora AI help craft lyrics that speak to you, and bring your unique melody to life.",
       icon: thirdIcon.src,
       cover: cover3Icon.src,
-      link: "?type=song-maker"
+      link: "?type=song-maker&og=store",
     },
     {
       title: "Deploy ERC20 Token on ETH Network",
@@ -45,7 +45,7 @@ export default function FeaturedApps() {
         "Easily deploy and manage your custom tokens on the Ethereum blockchain.",
       icon: fourthIcon.src,
       cover: cover4Icon.src,
-      link: "?type=deploy"
+      link: "?type=deploy&og=store",
     },
     {
       title: "Bubblemaps Scanner",
@@ -53,7 +53,7 @@ export default function FeaturedApps() {
         "Unlock and navigate blockchain data through interactive visual mapping tools.",
       icon: fifthIcon.src,
       cover: cover5Icon.src,
-      link: "?type=chat&chatId=8"
+      link: "?type=chat&chatId=8&og=store",
     },
     {
       title: "Crypto Buy Signal ",
@@ -61,7 +61,7 @@ export default function FeaturedApps() {
         "Receive instant alerts for the best cryptocurrency buying opportunities in real-time.",
       icon: sixthIcon.src,
       cover: cover6Icon.src,
-      link: "?type=crypto"
+      link: "?type=crypto&og=store",
     },
   ];
 

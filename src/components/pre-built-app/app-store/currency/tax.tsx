@@ -47,7 +47,7 @@ const TAX_CATEGORIES: TaxCategory[] = [
     type: "special",
   },
   {
-    name: "Xetra AI's Guild",
+    name: "Nexora AI's Guild",
     icon: "⚗️",
     baseRate: 0.18,
     description: "Potion and elixir sales",

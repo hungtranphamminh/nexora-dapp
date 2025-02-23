@@ -36,14 +36,6 @@ export const messagesForChat8: ChatMessage[] = [
     content:
       "After this message, I will input the string. \n Your task is: \n - if the address I input not match ETH or SOL address, you response: '''It error, not match ETH or SOL''' or you can response with same mean like this - If the address match, response View this link: https://app.bubblemaps.io/eth token/${tokenAddress}",
   },
-  {
-    role: "assistant",
-    content: "Understood! Please input the address.",
-  },
-  {
-    role: "user",
-    content: "12312312",
-  },
 ];
 
 export function getStreamResponseForChat8() {

@@ -94,7 +94,7 @@ const PotionTracker = () => {
       <div className="max-w-4xl mx-auto">
         <div className="bg-[#2a2a4a] p-4 rounded border-2 border-[#4a4a6a] mb-6">
           <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold">Xetra AI&apos;s Exchange</h1>
+            <h1 className="text-2xl font-bold">Nexora AI&apos;s Exchange</h1>
             <p className="text-sm opacity-70">
               Last Enchanted: {lastUpdated.toLocaleTimeString()}
             </p>
