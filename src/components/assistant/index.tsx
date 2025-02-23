@@ -469,7 +469,10 @@ export default function AiChatComponent() {
         </div>
         <button
           onClick={startNewConversation}
-          className="md:hidden flex bg-[linear-gradient(148deg,#FFDBAD_5.17%,#FF306E_87.8%)] absolute top-[85%] right-4 z-20 text-white text-2xl justify-center items-center h-14 w-14 rounded-full shadow-[0px_13px_8px_0px_rgba(211,130,152,0.22),0px_6px_6px_0px_rgba(211,130,152,0.38),0px_1px_3px_0px_rgba(211,130,152,0.44)]"
+          className="md:hidden flex 
+          bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)] absolute top-[85%] right-4 z-20 
+          text-white text-2xl justify-center items-center h-14 w-14 rounded-full 
+          shadow-[0px_13px_8px_0px_rgba(211,130,152,0.22),0px_6px_6px_0px_rgba(211,130,152,0.38),0px_1px_3px_0px_rgba(211,130,152,0.44)]"
         >
           +
         </button>
