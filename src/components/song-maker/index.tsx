@@ -1,25 +1,23 @@
-import React, { useEffect, useState } from 'react'
-import song from '@/images/song.svg'
-import HeadComponent from '../scan-dapps/common/head'
-import { Textarea } from '../ui/textarea'
-import send from "@/images/send.svg";
-import { Button } from '../ui/button';
-import Image from 'next/image';
+import song from '@/images/deploy/song.svg';
 import { SongMakerService } from '@/services/song-maker';
 import { SongByTaskId, SongMaker } from '@/types/song-maker';
 import { triggerToast } from '@/utils/trigger-toast';
+import { useEffect, useState } from 'react';
+import HeadComponent from '../scan-dapps/common/head';
+import { Textarea } from '../ui/textarea';
+import Image from 'next/image';
 const SongMakerApp = () => {
 
     const [prompt, setPrompt] = useState('');
     const [isProcessing, setIsProcessing] = useState(false);
     const [audio, setAudio] = useState<string[]>([]);
-    
+
     const createMusic = async (): Promise<SongMaker | undefined> => {
         try {
             if (!prompt) return;
             const result = await SongMakerService.createSong(prompt);
             return result.data;
-        } catch (e) { 
+        } catch (e) {
             console.log('---error in createMusic', e);
             throw new Error('Error creating music')
         }
@@ -38,7 +36,7 @@ const SongMakerApp = () => {
 
     const processCreateAudioMusic = async () => {
         try {
-          
+
             setIsProcessing(true)
 
             const musicRecord = await createMusic();
@@ -55,13 +53,13 @@ const SongMakerApp = () => {
 
             if (!result.output_data) {
                 const outPut = await handleRetryGetSongByTaskId(musicRecord.task_id);
-                if (outPut && outPut.output_data && outPut.output_data.data) { 
-                    setAudio(outPut.output_data.data.map((item)=> item.audio_url))
+                if (outPut && outPut.output_data && outPut.output_data.data) {
+                    setAudio(outPut.output_data.data.map((item) => item.audio_url))
                     setIsProcessing(false);
                 }
             }
             return;
-        } catch (e) { 
+        } catch (e) {
             setIsProcessing(false);
             triggerToast('error', 'Create audio music failed')
             console.log('error in processing audio music')
@@ -72,9 +70,9 @@ const SongMakerApp = () => {
         if (!prompt) {
             setAudio([])
         }
-    },[prompt])
+    }, [prompt])
 
-    const handleRetryGetSongByTaskId = async (task_id: string): Promise<SongByTaskId | null> => { 
+    const handleRetryGetSongByTaskId = async (task_id: string): Promise<SongByTaskId | null> => {
         try {
             let count = 0;
             while (count <= 40) {
@@ -97,29 +95,34 @@ const SongMakerApp = () => {
         <div className='pb-10 lg:pb-0'>
             <HeadComponent icon={song} title='Song Maker' />
             <section className='px-4 lg:px-0'>
-                <div className='bg-[#fff] w-full lg:w-[660px] relative h-[500px] overflow-y-scroll mx-auto border border-[#D8D8D8] rounded-2xl lg:mt-10 p-5'>
-                    <form className='my-10'>
-                        <span className='mb-4 inline-block text-sm font-semibold'>Song Description</span>
+                <div className='bg-[#fff] w-full flex-col my-auto flex justify-center items-center lg:w-[896px] relative h-[500px] overflow-y-scroll mx-auto border border-[#D8D8D8] rounded-2xl lg:mt-10 p-5'>
+                    <div className='flex flex-col items-center justify-center'>
+                        <Image src={song} alt='song' width={100} height={100} />
+                        <h1 className='text-[#1B1B1B] font-semibold text-4xl'>Song Maker</h1>
+                        <p className='text-[#666666] text-sm font-semibold'>Turn your words into music magic! Make a song in seconds !</p>
+                    </div>
+                    <form className='my-6 w-full'>
                         <div
-                            className="h-[112px] rounded-3xl p-0.5"
-                            style={{
-                                background: "linear-gradient(to right, #6767FF, #F06DFF)",
-                            }}
+                            className="h-[112px] rounded-3xl w-full bg-white border border-[#EAEAEA] shadow-[0px_11px_16px_0px_rgba(0,0,0,0.06)]"
                         >
-                            <div className="relative rounded-[22px] bg-white p-0">
-                                <Textarea
-                                    placeholder="Try something like: 'A futuristic city at sunset, filled with flying cars and neon lights, in a cyberpunk style.'"
-                                    // value={input}
-                                    onChange={(e) => setPrompt(e.target.value)}
-                                    className="relative inline-flex min-h-[101px] resize-none appearance-none items-start justify-start gap-4 border-none bg-transparent p-6 pr-12 font-inter text-base font-normal leading-normal placeholder-[#aeaeae]"
-                                />
-                            </div>
+
+                            <Textarea
+                                placeholder="Song Description"
+                                // value={input}
+                                onChange={(e) => setPrompt(e.target.value)}
+                                className="relative inline-flex min-h-[101px] resize-none appearance-none items-start justify-start gap-4 border-none bg-transparent p-6 pr-12 font-inter text-base font-normal leading-normal placeholder-[#aeaeae]"
+                            />
+
                         </div>
                     </form>
                     <button
                         disabled={!prompt || isProcessing}
-                        onClick={processCreateAudioMusic} className={`rounded-[999px] mt-auto w-full ml-auto block bg-[linear-gradient(130deg,#8EC9FF_9%,#FF306E_56%,#F1D789_95%)] p-[3px] ${!prompt || isProcessing && 'opacity-50'}`}>
-                        <div className={`w-full rounded-full py-1 flex justify-center items-center bg-[#1B1B1B] text-white`}>
+                        onClick={processCreateAudioMusic} className={`rounded-xl mx-auto
+                            hover:shadow-[0px_1px_2px_0px_rgba(9,9,11,0.20),0px_0.75px_0px_0px_rgba(255,255,255,0.20)_inset]
+                            hover:scale-105 transition-all
+                        shadow-[0px_1px_2px_0px_rgba(9,9,11,0.20),0px_0.75px_0px_0px_rgba(255,255,255,0.20)_inset]
+                        w-fit block py-4 px-12 bg-[linear-gradient(153deg,#4DD8FF_0%,#006AFF_83.33%)] p-[3px] ${!prompt || isProcessing && 'opacity-50'}`}>
+                        <div className={`w-full font-semibold flex justify-center items-center text-white`}>
                             {isProcessing ? "Creating..." : "Create"}
                         </div>
                     </button>
@@ -130,11 +133,11 @@ const SongMakerApp = () => {
                             </audio>
                         })}
                     </div>
-                    
-                    
+
+
                 </div>
             </section>
-            
+
         </div>
     )
 }
