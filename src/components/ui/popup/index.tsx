@@ -66,6 +66,8 @@ export default function Popup() {
             ? "max-w-[368px] rounded-3xl"
             : ""
           }
+        ${type === "credits" ? "max-w-[980px] rounded-3xl" : ""
+          }
         ${type === "publish" || type === "updateDapp"
             ? "max-w-[680px]"
             : "max-w-[1008px]"
