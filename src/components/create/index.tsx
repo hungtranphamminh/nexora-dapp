@@ -147,8 +147,6 @@ export default function Create() {
     }
   }
 
-  // console.log(isLoading);
-
   const handleKeyDown = (e: {
     key: string;
     shiftKey: any;
@@ -161,7 +159,7 @@ export default function Create() {
   };
 
   const router = useRouter();
-  async function handleCreate() { }
+  async function handleCreate() {}
   return (
     <div className="relative h-full md:py-0 py-2 animate-slide-in-right">
       <div className="md:flex sticky px-4 md:px-10 space-y-4  w-full justify-between">
@@ -175,15 +173,18 @@ export default function Create() {
       </div>
 
       <div
-        className={`flex relative py-8 flex-col px-4 md:px-10 focus-visible:outline-0 overflow-auto ${messages.length == 0
-          ? "justify-center items-center md:h-[calc(100%-348px)]"
-          : "h-[calc(100%-248px)]"
-          }`}
+        className={`flex relative py-8 flex-col px-4 md:px-10 focus-visible:outline-0 overflow-auto ${
+          messages.length == 0
+            ? "justify-center items-center md:h-[calc(100%-348px)]"
+            : "h-[calc(100%-248px)]"
+        }`}
       >
         <div className="flex flex-col items-start md:justify-start gap-4 w-full">
           <div className="flex flex-col items-center justify-center gap-4">
             <div className="text-[#1b1b1b] text-[42px] font-semibold font-['Neue Haas Grotesk Display Pro']">
-              Welcome to <span className="gradient-blue-text">Nexora AI</span><br />Describe your AI Dapp here, and we’ll bring it to life!
+              Welcome to <span className="gradient-blue-text">Nexora AI</span>
+              <br />
+              Describe your AI Dapp here, and we’ll bring it to life!
             </div>
           </div>
           <div className="font-inter text-lg font-semibold text-[#AEAEAE]">
@@ -201,9 +202,11 @@ export default function Create() {
                 </div>
               </div>
             ) : message.role === "assistant" && !isLoading ? (
-              <div className="inline-flex items-start justify-start gap-3 bg-white w-fit p-4 rounded-2xl
+              <div
+                className="inline-flex items-start justify-start gap-3 bg-white w-fit p-4 rounded-2xl
               shadow-[0px_4px_12px_-2px_rgba(16,24,40,0.02),0px_2px_4px_-2px_rgba(16,24,40,0.03)]
-              ">
+              "
+              >
                 <Image
                   className="rounded-[192px]"
                   alt="app logo"
@@ -231,8 +234,10 @@ export default function Create() {
             ) : null;
           })}
           {(isLoading || streamingMessage !== "") && (
-            <div className="inline-flex items-start justify-start gap-3 bg-white w-fit p-4 rounded-2xl
-              shadow-[0px_4px_12px_-2px_rgba(16,24,40,0.02),0px_2px_4px_-2px_rgba(16,24,40,0.03)]">
+            <div
+              className="inline-flex items-start justify-start gap-3 bg-white w-fit p-4 rounded-2xl
+              shadow-[0px_4px_12px_-2px_rgba(16,24,40,0.02),0px_2px_4px_-2px_rgba(16,24,40,0.03)]"
+            >
               <Image
                 className="rounded-[192px]"
                 alt="app logo"
@@ -290,9 +295,7 @@ export default function Create() {
             </div>
           )}
         </div>
-        <div
-          className="w-[calc(100%-32px)] md:w-[calc(100%-80px)] shadow-[0px_11px_16px_0px_rgba(0,0,0,0.06)] h-[160px] rounded-3xl p-0.5"
-        >
+        <div className="w-[calc(100%-32px)] md:w-[calc(100%-80px)] shadow-[0px_11px_16px_0px_rgba(0,0,0,0.06)] h-[160px] rounded-3xl p-0.5">
           <div className="relative rounded-[22px] bg-white p-0">
             <Textarea
               onKeyDown={handleKeyDown}

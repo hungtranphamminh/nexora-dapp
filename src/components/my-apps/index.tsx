@@ -77,8 +77,6 @@ export default function MyDApps() {
 
   const {
     data,
-    isLoading,
-    isError,
     isSuccess,
     refetch: refetchMyApps,
   } = useQuery({
@@ -153,7 +151,6 @@ export default function MyDApps() {
               : "You haven’t created any dapps!"}
           </p>
 
-          {/* TODO: link to create page */}
           {/* create button */}
           {!isDisconnected && (
             <button

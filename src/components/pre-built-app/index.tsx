@@ -18,9 +18,9 @@ export default function PrebuiltApp() {
 
   return (
     <div className="w-full flex flex-col pb-20 md:pb-0 animate-slide-in-right">
-      {/* head bar */}
+      {/* Head bar */}
       <div className="md:flex justify-between md:px-10 px-4">
-        {/* header */}
+        {/* Header */}
         <h1
           className="flex items-center justify-start gap-4 font-semibold text-[32px] leading-normal tracking-[-0.8px] text-[#1b1b1b]
          h-16
@@ -32,13 +32,11 @@ export default function PrebuiltApp() {
           <span>My AI DApp</span>
         </h1>
 
-        {/* user credits */}
         <UserCredits />
       </div>
 
-      {/* app content */}
+      {/* App content */}
       <div className="w-full h-[calc(100vh-64px-48px-24px)] mt-6 flex items-center justify-center">
-        {/* app space */}
         <div
           className="px-2 pt-2 pb-[16px] rounded-3xl max-w-[calc(100%-60px)] max-h-[calc(100%-60px)] 
           overflow-y-auto flex flex-col items-end 
