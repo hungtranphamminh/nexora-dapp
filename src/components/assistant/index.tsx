@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import UserCredits from "@/components/user-credits";
 import messageLoading from "@/gifs/loading-message.gif";
-import gif from "@/images/ai.gif";
 import dapp from "@/images/dapp.svg";
 import eth from "@/images/eth.svg";
 import image from "@/images/image.svg";
@@ -15,6 +14,7 @@ import { ChatItem, ChatItemSkeleton } from "./chat-side-bar";
 import EmptyChat from "./empty";
 import Message from "./format-message";
 import sparksIcon from "@/images/assistant/sparks.svg";
+import logoIcon from "@/images/sidebar/logo.svg";
 
 interface Message {
   id: string;
@@ -31,7 +31,7 @@ interface Conversation {
 
 export default function AiChatComponent() {
   const baseURL =
-    process.env.NEXT_PUBLIC_ASSITANT_URL || "http://localhost:3007";
+    process.env.NEXT_PUBLIC_ASSITANT_URL ?? "http://localhost:3007";
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -158,7 +158,6 @@ export default function AiChatComponent() {
       setIsCreatingNewChat(false);
       return newConversation.id;
     } catch (error) {
-      console.error("Error starting conversation:", error);
       triggerToast("error", "Error starting new chat");
       return null;
     }
@@ -322,7 +321,7 @@ export default function AiChatComponent() {
               <div className="flex items-center justify-start gap-3">
                 <Image
                   className="rounded-full"
-                  src={gif}
+                  src={logoIcon}
                   alt="Assistant"
                   width={48}
                   height={48}
