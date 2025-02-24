@@ -57,9 +57,9 @@ export default function Profile() {
           <path
             d="M16.0016 9.6001V22.4001M9.60156 16.0001H22.4016"
             stroke="#FF306E"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       </div>

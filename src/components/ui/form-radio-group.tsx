@@ -90,9 +90,9 @@ const FormRadioGroup: React.FC<Props> = ({
                       <path
                         d="M13.0005 4.25L6.12549 11.125L3.00049 8"
                         stroke="white"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
                     </svg>
                   </div>

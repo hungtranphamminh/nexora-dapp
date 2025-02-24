@@ -4,21 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import appImage from "@/images/app-image.png";
 import arrowLeft from "@/images/arrow-left.svg";
-import chatImageDownload from "@/images/chat-image-download.svg";
 import chatMessageCopy from "@/images/chat-message-copy.svg";
 import dots from "@/images/dots.svg";
 import chatLogo from "@/images/logo-chat.png";
 import send from "@/images/send.svg";
 import { ChatMessage } from "@/types";
 import { useEffect, useState } from "react";
-import { NextResponse } from "next/server";
-import axiosClient from "@/services/axios-client";
 import { getDappById, updateDappById } from "@/services/dapp";
 import { getStreamResponse } from "@/services/claude";
 import messageLoading from "@/gifs/loading-message.gif";
-import ScrollToBottom from "react-scroll-to-bottom";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Input } from "../ui/input";
 
 export default function Create() {
   let dappId = useSearchParams().get("chatId");
@@ -99,16 +94,16 @@ export default function Create() {
       if (event.shiftKey) {
         // Insert a new line
         event.preventDefault();
-        const cursorPosition = (event.target as HTMLTextAreaElement).selectionStart;
+        const cursorPosition = (event.target as HTMLTextAreaElement)
+          .selectionStart;
         setInput(
           input.substring(0, cursorPosition) +
-          "\n" +
-          input.substring(cursorPosition)
+            "\n" +
+            input.substring(cursorPosition)
         );
         setTimeout(() => {
           const target = event.target as HTMLTextAreaElement;
-          target.selectionStart = target.selectionEnd =
-            cursorPosition + 1;
+          target.selectionStart = target.selectionEnd = cursorPosition + 1;
         }, 0);
       } else {
         // Submit logic here
@@ -147,26 +142,26 @@ export default function Create() {
                 <path
                   d="M13.2594 3.59997L5.04936 12.29C4.73936 12.62 4.43936 13.27 4.37936 13.72L4.00936 16.96C3.87936 18.13 4.71936 18.93 5.87936 18.73L9.09936 18.18C9.54936 18.1 10.1794 17.77 10.4894 17.43L18.6994 8.73997C20.1194 7.23997 20.7594 5.52997 18.5494 3.43997C16.3494 1.36997 14.6794 2.09997 13.2594 3.59997Z"
                   stroke="#666666"
-                  stroke-width="2"
-                  stroke-miterlimit="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="2"
+                  strokeMiterlimit="10"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
                 <path
                   d="M11.8906 5.05005C12.3206 7.81005 14.5606 9.92005 17.3406 10.2"
                   stroke="#666666"
-                  stroke-width="2"
-                  stroke-miterlimit="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="2"
+                  strokeMiterlimit="10"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
                 <path
                   d="M3 22H21"
                   stroke="#666666"
-                  stroke-width="2"
-                  stroke-miterlimit="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="2"
+                  strokeMiterlimit="10"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </div>
@@ -179,8 +174,9 @@ export default function Create() {
           />
         </div>
         <div
-          className={`flex relative py-8 flex-col px-4 md:px-10 focus-visible:outline-0 max-h-full ${messages.length == 0 ? "justify-center items-center" : ""
-            }`}
+          className={`flex relative py-8 flex-col px-4 md:px-10 focus-visible:outline-0 max-h-full ${
+            messages.length == 0 ? "justify-center items-center" : ""
+          }`}
         >
           <div className="relative flex flex-col gap-4 ">
             <div className="relative inline-flex flex-col items-center justify-center gap-4">

@@ -22,7 +22,7 @@ export default function FormTooltip({ children }: Props) {
             fill="none"
             className="cursor-pointer"
           >
-            <g clip-path="url(#clip0_44_882)">
+            <g clipPath="url(#clip0_44_882)">
               <path
                 d="M7 0C3.13111 0 0 3.13075 0 7C0 10.8688 3.13075 14 7 14C10.8689 14 14 10.8693 14 7C14 3.13111 10.8693 0 7 0ZM7 13.0233C3.67877 13.0233 0.976746 10.3213 0.976746 7C0.976746 3.67875 3.67877 0.976746 7 0.976746C10.3213 0.976746 13.0233 3.67875 13.0233 7C13.0233 10.3213 10.3213 13.0233 7 13.0233Z"
                 fill="#AEAEAE"
