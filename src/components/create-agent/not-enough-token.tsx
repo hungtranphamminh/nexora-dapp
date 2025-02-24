@@ -1,18 +1,11 @@
-import { useNotEnoughXetraStore } from "@/store/use-not-enoug-xetra-store";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "../ui/dialog";
+import { useNotEnoughTokenStore } from "@/store/use-not-enoug-token-store";
+import { Dialog, DialogClose, DialogContent } from "../ui/dialog";
 import { Button } from "../ui/button";
 
-export default function NotEnoughXetraDialog() {
-  const { isOpen } = useNotEnoughXetraStore();
+export default function NotEnoughTokenDialog() {
+  const { isOpen } = useNotEnoughTokenStore();
   return (
-    <Dialog open={isOpen} onOpenChange={useNotEnoughXetraStore().close}>
+    <Dialog open={isOpen} onOpenChange={useNotEnoughTokenStore().close}>
       <DialogContent className="w-[368px] h-[329px] p-6 bg-neutral-50 rounded-3xl border-4 border-white flex-col justify-start items-center gap-[30px] inline-flex overflow-hidden">
         <div className="w-[100px] h-[100px] relative">
           <div className="w-[100px] h-[100px] left-0 top-0 absolute bg-[#ffebec] rounded-full" />
@@ -126,9 +119,9 @@ export default function NotEnoughXetraDialog() {
                       width="19.5"
                       height="21.5"
                       filterUnits="userSpaceOnUse"
-                      color-interpolation-filters="sRGB"
+                      colorInterpolationFilters="sRGB"
                     >
-                      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                      <feFlood floodOpacity="0" result="BackgroundImageFix" />
                       <feColorMatrix
                         in="SourceAlpha"
                         type="matrix"
@@ -180,14 +173,14 @@ export default function NotEnoughXetraDialog() {
               >
                 <rect fill="white" width="24" height="23" />
                 <path
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
+                  fillRule="evenodd"
+                  clipRule="evenodd"
                   d="M12.5663 2.08098C12.0264 1.97301 11.4705 1.97301 10.9306 2.08098C9.73094 2.32091 8.69715 3.07552 8.10301 4.14498L2.49344 14.2422C2.16982 14.8247 2 15.4801 2 16.1464C2 18.312 3.75552 20.0675 5.92105 20.0675H17.5758C19.7414 20.0675 21.4969 18.312 21.4969 16.1464C21.4969 15.4801 21.327 14.8247 21.0034 14.2422L15.3939 4.14498C14.7997 3.07552 13.7659 2.32091 12.5663 2.08098Z"
                 />
               </mask>
               <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
+                fillRule="evenodd"
+                clipRule="evenodd"
                 d="M12.5663 2.08098C12.0264 1.97301 11.4705 1.97301 10.9306 2.08098C9.73094 2.32091 8.69715 3.07552 8.10301 4.14498L2.49344 14.2422C2.16982 14.8247 2 15.4801 2 16.1464C2 18.312 3.75552 20.0675 5.92105 20.0675H17.5758C19.7414 20.0675 21.4969 18.312 21.4969 16.1464C21.4969 15.4801 21.327 14.8247 21.0034 14.2422L15.3939 4.14498C14.7997 3.07552 13.7659 2.32091 12.5663 2.08098Z"
                 fill="#FB3748"
               />
@@ -199,16 +192,16 @@ export default function NotEnoughXetraDialog() {
               <path
                 d="M11.748 8.05139L11.748 11.6787"
                 stroke="white"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
               <path
                 d="M11.748 14.3991L11.748 14.8525"
                 stroke="white"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </div>

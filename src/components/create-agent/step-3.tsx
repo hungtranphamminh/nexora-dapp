@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { useAccount } from "wagmi";
 import { CreateAgentFormContext } from "./config";
 import FormFeatures from "./form-features";
-import NotEnoughXetraDialog from "./not-enough-xetra";
+import NotEnoughTokenDialog from "./not-enough-token";
 const Step3 = () => {
   const { address } = useAccount();
   const { goToStep, nextStep, previousStep, form } = useMultiStepForm(
@@ -38,7 +38,7 @@ const Step3 = () => {
             viewBox="0 0 24 24"
             fill="none"
           >
-            <g clip-path="url(#clip0_190_1816)">
+            <g clipPath="url(#clip0_190_1816)">
               <path
                 d="M22.3525 14.3973L20.9492 12.9941L18.9605 14.9828L20.3638 16.386C21.4603 17.4826 21.4603 19.2672 20.3638 20.3636C19.2674 21.46 17.4828 21.46 16.3862 20.3636L9.01678 12.9941L7.02808 14.9828L14.3975 22.3523C16.5941 24.5488 20.156 24.5488 22.3525 22.3523C24.5491 20.1558 24.5491 16.5938 22.3525 14.3973Z"
                 fill="white"
@@ -221,7 +221,7 @@ const Step3 = () => {
           </div>
         </Button>
 
-        <NotEnoughXetraDialog />
+        <NotEnoughTokenDialog />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import AgentkitAgent from "@/images/agentkit-agent.svg";
 import BaseAgent from "@/images/base-agent.svg";
 import CustomAgent from "@/images/custom-agent.svg";
 import ElizaAgent from "@/images/eliza-agent.svg";
-import { useNotEnoughXetraStore } from "@/store/use-not-enoug-xetra-store";
+import { useNotEnoughTokenStore } from "@/store/use-not-enoug-token-store";
 import { useFormContext } from "react-hook-form";
 import { Button } from "../ui/button";
 import { CreateAgentFormContext } from "./config";
@@ -44,8 +44,8 @@ const Step2 = () => {
   const aiAgent = form.getValues("template");
   const agent = agents.find((agent) => agent.key === aiAgent);
   const { previousStep } = useMultiStepForm(CreateAgentFormContext);
-  const open = useNotEnoughXetraStore((s) => s.open);
-  const close = useNotEnoughXetraStore((s) => s.close);
+  const open = useNotEnoughTokenStore((s) => s.open);
+  const close = useNotEnoughTokenStore((s) => s.close);
 
   // function handleClick() {
   //   form.trigger();
